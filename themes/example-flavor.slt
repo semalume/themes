@@ -1,0 +1,24 @@
+semalume_theme "example-flavor" {
+  extends "github"
+  named_style "a" {
+    bold true
+  }
+  named_style "b" {
+    foreground "#cc0000"
+    bold true
+    italic true
+    underline true
+  }
+  selector "keyword.constant" {
+    named "a"
+  }
+  selector "string.quoted.double" {
+    font_family "monospace"
+    named "b"
+  }
+  selector "entity.name.label" {
+    font_family "serif"
+    underline true
+    overline true
+  }
+}

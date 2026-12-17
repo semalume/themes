@@ -1,0 +1,30 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/molokai.css",
+  "ansi_snapshot": "dist/ansi/molokai.txt",
+  "html_preview": "dist/preview/molokai.html",
+  "print_css": "dist/print/molokai.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 1.57,
+  "roles_below_4_5": [
+    "comment",
+    "comment.block",
+    "comment.documentation",
+    "comment.hashbang",
+    "comment.line",
+    "comment.preprocessor",
+    "comment.preprocessor.file",
+    "comment.special",
+    "entity.name.tag",
+    "keyword.namespace",
+    "markup.deleted",
+    "markup.error",
+    "markup.heading",
+    "markup.output",
+    "markup.subheading",
+    "markup.traceback",
+    "operator",
+    "operator.word"
+  ]
+}

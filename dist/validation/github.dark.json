@@ -1,0 +1,14 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/github.dark.css",
+  "ansi_snapshot": "dist/ansi/github.dark.txt",
+  "html_preview": "dist/preview/github.dark.html",
+  "print_css": "dist/print/github.dark.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 3.73,
+  "roles_below_4_5": [
+    "markup.heading",
+    "markup.subheading"
+  ]
+}

@@ -1,0 +1,10 @@
+semalume_theme "bold-flavor" {
+  extends "github"
+  named_style "strong" {
+    foreground "#aa0000"
+    bold true
+  }
+  selector "string.quoted.double" {
+    named "strong"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/magritte.css",
+  "ansi_snapshot": "dist/ansi/magritte.txt",
+  "html_preview": "dist/preview/magritte.html",
+  "print_css": "dist/print/magritte.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 1.88,
+  "roles_below_4_5": [
+    "entity.name.attribute",
+    "entity.name.entity",
+    "entity.name.function",
+    "entity.name.function.magic",
+    "entity.name.property",
+    "entity.name.variable",
+    "entity.name.variable.class",
+    "entity.name.variable.global",
+    "entity.name.variable.instance",
+    "entity.name.variable.magic",
+    "invalid",
+    "markup.deleted",
+    "markup.error",
+    "whitespace"
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semalume.org/schema/theme-1.0.0.json",
+  "title": "Semalume theme artifact (.smlt)",
+  "description": "Sealed theme artifact: palette, semantic role selectors, fallback, media sections, provenance and checksum.",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "id",
+    "name",
+    "version",
+    "vocabulary_version",
+    "palette",
+    "base",
+    "selectors",
+    "fallback",
+    "media",
+    "provenance",
+    "checksum"
+  ],
+  "properties": {
+    "kind": {
+      "const": "semalume.theme"
+    },
+    "extends": { "type": "string", "description": "Base theme id for a derived theme (compiled with resolved selectors)." },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "vocabulary_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "variant_of": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "selectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "modifiers",
+          "style"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modifiers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "style": {
+            "$ref": "#/$defs/style"
+          },
+          "source_token": {
+            "type": "string"
+          },
+          "source_role": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "required": [
+        "role",
+        "style"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "$ref": "#/$defs/style"
+        }
+      },
+      "additionalProperties": false
+    },
+    "media": {
+      "type": "object",
+      "required": [
+        "html",
+        "print",
+        "ansi"
+      ],
+      "properties": {
+        "html": {
+          "type": "object",
+          "required": [
+            "class_prefix"
+          ],
+          "properties": {
+            "class_prefix": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "print": {
+          "type": "object",
+          "required": [
+            "inherit"
+          ],
+          "properties": {
+            "inherit": {
+              "const": "html"
+            },
+            "page_background": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+            },
+            "page_foreground": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "ansi": {
+          "type": "object",
+          "required": [
+            "default_mode",
+            "modes"
+          ],
+          "properties": {
+            "default_mode": {
+              "enum": [
+                "truecolor",
+                "256",
+                "16"
+              ]
+            },
+            "modes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "truecolor",
+                  "256",
+                  "16"
+                ]
+              },
+              "minItems": 3,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "upstream",
+        "upstream_version",
+        "license"
+      ],
+      "properties": {
+        "upstream": {
+          "type": "string"
+        },
+        "upstream_version": {
+          "type": "string"
+        },
+        "upstream_checksum": {
+          "type": "string"
+        },
+        "rouge_name": {
+          "type": "string"
+        },
+        "rouge_class": {
+          "type": "string"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "extraction": {
+          "type": "string"
+        },
+        "extracted_at": {
+          "type": "string"
+        },
+        "license": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "pygments_notice": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "named_styles": {
+      "type": "object",
+      "description": "Custom-defined named style mappings (e.g. a => {bold: true}, b => {italic, bold, foreground}) referenced by style.named.",
+      "additionalProperties": {
+        "$ref": "#/$defs/style"
+      }
+    }
+  },
+  "$defs": {
+    "style": {
+      "type": "object",
+      "properties": {
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^(#[0-9a-f]{6}([0-9a-f]{2})?|transparent)$"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "overline": {
+          "type": "boolean"
+        },
+        "strikethrough": {
+          "type": "boolean"
+        },
+        "superscript": {
+          "type": "boolean"
+        },
+        "subscript": {
+          "type": "boolean"
+        },
+        "highlight": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}([0-9a-f]{2})?$"
+        },
+        "font_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "font_style": {
+          "enum": [
+            "normal",
+            "italic",
+            "oblique"
+          ]
+        },
+        "font_weight": {
+          "type": "string",
+          "pattern": "^(normal|bold|bolder|lighter|[1-9]00)$"
+        },
+        "font_width": {
+          "enum": [
+            "ultra-condensed",
+            "extra-condensed",
+            "condensed",
+            "semi-condensed",
+            "normal",
+            "semi-expanded",
+            "expanded",
+            "extra-expanded",
+            "ultra-expanded"
+          ]
+        },
+        "named": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
