@@ -1,0 +1,287 @@
+semalume_theme "base16" {
+  name "base16"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+
+  palette {
+    entry "base00" "#181818"
+    entry "base01" "#282828"
+    entry "base02" "#383838"
+    entry "base03" "#585858"
+    entry "base04" "#b8b8b8"
+    entry "base05" "#d8d8d8"
+    entry "base06" "#e8e8e8"
+    entry "base07" "#f8f8f8"
+    entry "base08" "#ab4642"
+    entry "base09" "#dc9656"
+    entry "base0A" "#f7ca88"
+    entry "base0B" "#a1b56c"
+    entry "base0C" "#86c1b9"
+    entry "base0D" "#7cafc2"
+    entry "base0E" "#ba8baf"
+    entry "base0F" "#a16946"
+  }
+
+  base {
+    foreground "#383838"
+  }
+
+  selector "comment" {
+    source_token "Comment"
+    foreground "#585858"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.preprocessor" {
+    source_token "Comment.Preproc"
+    foreground "#f7ca88"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.attribute" {
+    source_token "Name.Attribute"
+    foreground "#7cafc2"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.class" {
+    source_token "Name.Class"
+    foreground "#f7ca88"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.constant" {
+    source_token "Name.Constant"
+    foreground "#f7ca88"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.namespace" {
+    source_token "Name.Namespace"
+    foreground "#f7ca88"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.tag" {
+    source_token "Name.Tag"
+    foreground "#f7ca88"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "invalid" {
+    source_token "Error"
+    foreground "#181818"
+    background "#ab4642"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword" {
+    source_token "Keyword"
+    foreground "#ba8baf"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.constant" {
+    source_token "Keyword.Constant"
+    foreground "#dc9656"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.declaration" {
+    source_token "Keyword.Declaration"
+    foreground "#dc9656"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.type" {
+    source_token "Keyword.Type"
+    foreground "#dc9656"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.deleted" {
+    source_token "Generic.Deleted"
+    foreground "#ab4642"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.emphasis" {
+    source_token "Generic.Emph"
+    foreground "#383838"
+    background "transparent"
+    bold false
+    italic true
+    underline false
+  }
+  selector "markup.emphasis.strong" {
+    source_token "Generic.EmphStrong"
+    foreground "#383838"
+    background "transparent"
+    bold true
+    italic true
+    underline false
+  }
+  selector "markup.heading" {
+    source_token "Generic.Heading"
+    foreground "#7cafc2"
+    background "#181818"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.inserted" {
+    source_token "Generic.Inserted"
+    foreground "#a1b56c"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.strong" {
+    source_token "Generic.Strong"
+    foreground "#383838"
+    background "transparent"
+    bold true
+    italic false
+    underline false
+  }
+  selector "number" {
+    source_token "Literal.Number"
+    foreground "#a1b56c"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "operator" {
+    source_token "Operator"
+    foreground "#d8d8d8"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "punctuation" {
+    source_token "Punctuation"
+    foreground "#d8d8d8"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string" {
+    source_token "Literal.String"
+    foreground "#a1b56c"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.affix" {
+    source_token "Literal.String.Affix"
+    foreground "#ba8baf"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.escape" {
+    source_token "Literal.String.Escape"
+    foreground "#a16946"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.interpolation" {
+    source_token "Literal.String.Interpol"
+    foreground "#a16946"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.regexp" {
+    source_token "Literal.String.Regex"
+    foreground "#86c1b9"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.symbol" {
+    source_token "Literal.String.Symbol"
+    foreground "#a1b56c"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "text" {
+    source_token "Text"
+    foreground "#383838"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  fallback "text" {
+    foreground "#383838"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+
+  media {
+    html {
+      class_prefix "sl-"
+    }
+    print {
+      inherit "html"
+    }
+    ansi {
+      default_mode "truecolor"
+      modes "16" "256" "truecolor"
+    }
+  }
+
+  provenance {
+    attribution "Rouge theme by its upstream authors; adapted Pygments material under BSD-2-Clause"
+    extracted_at "2026-12-16"
+    extraction "themes/tools/extract_rouge_themes.rb"
+    license "MIT" "BSD-2-Clause"
+    pygments_notice true
+    rouge_class "Rouge::Themes::Base16"
+    rouge_name "base16"
+    source_file "lib/rouge/themes/base16.rb"
+    upstream "rouge"
+    upstream_checksum "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a"
+    upstream_version "5.1.0"
+  }
+}

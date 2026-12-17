@@ -1,0 +1,29 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/gruvbox.css",
+  "ansi_snapshot": "dist/ansi/gruvbox.txt",
+  "html_preview": "dist/preview/gruvbox.html",
+  "print_css": "dist/print/gruvbox.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 4.02,
+  "roles_below_4_5": [
+    "comment",
+    "comment.block",
+    "comment.documentation",
+    "comment.hashbang",
+    "comment.line",
+    "comment.preprocessor.file",
+    "comment.special",
+    "entity.name.tag",
+    "invalid",
+    "keyword",
+    "keyword.control",
+    "keyword.namespace",
+    "keyword.pseudo",
+    "keyword.reserved",
+    "keyword.variable",
+    "markup.deleted",
+    "string.affix"
+  ]
+}

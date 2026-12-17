@@ -1,0 +1,23 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/base16.dark.css",
+  "ansi_snapshot": "dist/ansi/base16.dark.txt",
+  "html_preview": "dist/preview/base16.dark.html",
+  "print_css": "dist/print/base16.dark.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 2.5,
+  "roles_below_4_5": [
+    "comment",
+    "comment.block",
+    "comment.documentation",
+    "comment.hashbang",
+    "comment.line",
+    "comment.preprocessor.file",
+    "comment.special",
+    "invalid",
+    "markup.deleted",
+    "string.escape",
+    "string.interpolation"
+  ]
+}

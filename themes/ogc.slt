@@ -1,0 +1,25 @@
+semalume_theme "ogc" {
+  extends "metanorma"
+  name "OGC"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+
+  selector "comment" {
+    foreground "#1E90FF"
+  }
+  selector "comment.hashbang" {
+    foreground "#1E90FF"
+  }
+  selector "comment.documentation" {
+    foreground "#1E90FF"
+  }
+  selector "comment.block" {
+    foreground "#1E90FF"
+  }
+  selector "comment.preprocessor.file" {
+    foreground "#1E90FF"
+  }
+  selector "comment.line" {
+    foreground "#1E90FF"
+  }
+}

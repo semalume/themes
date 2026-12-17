@@ -1,0 +1,159 @@
+semalume_theme "igorpro" {
+  name "igorpro"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+
+  palette {
+  }
+
+  base {
+    foreground "#444444"
+  }
+
+  selector "comment" {
+    source_token "Comment"
+    foreground "#ff0000"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.preprocessor" {
+    source_token "Comment.Preproc"
+    foreground "#cc00a3"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.special" {
+    source_token "Comment.Special"
+    foreground "#cc00a3"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.builtin" {
+    source_token "Name.Builtin"
+    foreground "#c34e00"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword" {
+    source_token "Keyword"
+    foreground "#0000ff"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.constant" {
+    source_token "Keyword.Constant"
+    foreground "#c34e00"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.declaration" {
+    source_token "Keyword.Declaration"
+    foreground "#0000ff"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.reserved" {
+    source_token "Keyword.Reserved"
+    foreground "#007575"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.emphasis" {
+    source_token "Generic.Emph"
+    foreground "#444444"
+    background "transparent"
+    bold false
+    italic true
+    underline false
+  }
+  selector "markup.emphasis.strong" {
+    source_token "Generic.EmphStrong"
+    foreground "#444444"
+    background "transparent"
+    bold true
+    italic true
+    underline false
+  }
+  selector "markup.strong" {
+    source_token "Generic.Strong"
+    foreground "#444444"
+    background "transparent"
+    bold true
+    italic false
+    underline false
+  }
+  selector "string" {
+    source_token "Literal.String"
+    foreground "#009c00"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.affix" {
+    source_token "Literal.String.Affix"
+    foreground "#0000ff"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  selector "text" {
+    source_token "Text"
+    foreground "#444444"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+  fallback "text" {
+    foreground "#444444"
+    background "transparent"
+    bold false
+    italic false
+    underline false
+  }
+
+  media {
+    html {
+      class_prefix "sl-"
+    }
+    print {
+      inherit "html"
+    }
+    ansi {
+      default_mode "truecolor"
+      modes "16" "256" "truecolor"
+    }
+  }
+
+  provenance {
+    attribution "Rouge theme by its upstream authors; adapted Pygments material under BSD-2-Clause"
+    extracted_at "2026-12-16"
+    extraction "themes/tools/extract_rouge_themes.rb"
+    license "MIT" "BSD-2-Clause"
+    pygments_notice true
+    rouge_class "Rouge::Themes::IgorPro"
+    rouge_name "igorpro"
+    source_file "lib/rouge/themes/igor_pro.rb"
+    upstream "rouge"
+    upstream_checksum "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a"
+    upstream_version "5.1.0"
+  }
+}

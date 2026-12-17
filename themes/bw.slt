@@ -1,0 +1,232 @@
+semalume_theme "bw" {
+  name "bw"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+
+  palette {
+  }
+
+  base {
+    foreground "#000000"
+    background "#ffffff"
+  }
+
+  selector "comment" {
+    source_token "Comment"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.preprocessor" {
+    source_token "Comment.Preproc"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.class" {
+    source_token "Name.Class"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "entity.name.entity" {
+    source_token "Name.Entity"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "entity.name.exception" {
+    source_token "Name.Exception"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "entity.name.namespace" {
+    source_token "Name.Namespace"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "entity.name.tag" {
+    source_token "Name.Tag"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "invalid" {
+    source_token "Error"
+    foreground "#ff0000"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword" {
+    source_token "Keyword"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.pseudo" {
+    source_token "Keyword.Pseudo"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.type" {
+    source_token "Keyword.Type"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.emphasis" {
+    source_token "Generic.Emph"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic true
+    underline false
+  }
+  selector "markup.emphasis.strong" {
+    source_token "Generic.EmphStrong"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic true
+    underline false
+  }
+  selector "markup.heading" {
+    source_token "Generic.Heading"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.prompt" {
+    source_token "Generic.Prompt"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.strong" {
+    source_token "Generic.Strong"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.subheading" {
+    source_token "Generic.Subheading"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "operator" {
+    source_token "Operator"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "string" {
+    source_token "Literal.String"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic true
+    underline false
+  }
+  selector "string.affix" {
+    source_token "Literal.String.Affix"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "string.escape" {
+    source_token "Literal.String.Escape"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "string.interpolation" {
+    source_token "Literal.String.Interpol"
+    foreground "#000000"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "text" {
+    source_token "Text"
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  fallback "text" {
+    foreground "#000000"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+
+  media {
+    html {
+      class_prefix "sl-"
+    }
+    print {
+      inherit "html"
+    }
+    ansi {
+      default_mode "truecolor"
+      modes "16" "256" "truecolor"
+    }
+  }
+
+  provenance {
+    attribution "Rouge theme by its upstream authors; adapted Pygments material under BSD-2-Clause"
+    extracted_at "2026-12-16"
+    extraction "themes/tools/extract_rouge_themes.rb"
+    license "MIT" "BSD-2-Clause"
+    pygments_notice true
+    rouge_class "Rouge::Themes::BlackWhiteTheme"
+    rouge_name "bw"
+    source_file "lib/rouge/themes/bw.rb"
+    upstream "rouge"
+    upstream_checksum "sha256:8001ffae9559271e42f1b3922befd24fbaf4ffdb05a36c365b8d2a913cb7755a"
+    upstream_version "5.1.0"
+  }
+}
