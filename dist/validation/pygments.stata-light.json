@@ -1,0 +1,18 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.stata-light.css",
+  "ansi_snapshot": "dist/ansi/pygments.stata-light.txt",
+  "html_preview": "dist/preview/pygments.stata-light.html",
+  "print_css": "dist/print/pygments.stata-light.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 1.92,
+  "roles_below_4_5": [
+    "entity.name.other",
+    "entity.name.variable",
+    "entity.name.variable.class",
+    "entity.name.variable.instance",
+    "entity.name.variable.magic",
+    "whitespace"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.vs.css",
+  "ansi_snapshot": "dist/ansi/pygments.vs.txt",
+  "html_preview": "dist/preview/pygments.vs.html",
+  "print_css": "dist/print/pygments.vs.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 3.64,
+  "roles_below_4_5": [
+    "entity.name.class",
+    "keyword.type"
+  ]
+}

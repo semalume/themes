@@ -1,0 +1,29 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.paraiso-dark.css",
+  "ansi_snapshot": "dist/ansi/pygments.paraiso-dark.txt",
+  "html_preview": "dist/preview/pygments.paraiso-dark.html",
+  "print_css": "dist/print/pygments.paraiso-dark.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 2.95,
+  "roles_below_4_5": [
+    "comment",
+    "comment.block",
+    "comment.documentation",
+    "comment.hashbang",
+    "comment.line",
+    "comment.preprocessor",
+    "comment.preprocessor.file",
+    "comment.special",
+    "keyword",
+    "keyword.constant",
+    "keyword.control",
+    "keyword.declaration",
+    "keyword.pseudo",
+    "keyword.reserved",
+    "keyword.variable",
+    "markup.prompt",
+    "string.documentation"
+  ]
+}

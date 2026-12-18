@@ -1,0 +1,104 @@
+qualname	role	modifiers	notes
+Token	text		root token; not a selector
+Token.ChordModifier	keyword		pygments-specific
+Token.Comment	comment		
+Token.Comment.Hashbang	comment.hashbang		
+Token.Comment.Multiline	comment.block		
+Token.Comment.PreProc	comment.preprocessor		pygments-specific
+Token.Comment.Preproc	comment.preprocessor		
+Token.Comment.PreprocFile	comment.preprocessor.file		
+Token.Comment.Single	comment.line		
+Token.Comment.Special	comment.special		
+Token.Error	invalid		
+Token.Escape	string.escape		
+Token.Generic	markup		
+Token.Generic.Deleted	markup.deleted		
+Token.Generic.Emph	markup.emphasis		
+Token.Generic.EmphStrong	markup.emphasis.strong		
+Token.Generic.Error	markup.error		
+Token.Generic.Heading	markup.heading		
+Token.Generic.Inserted	markup.inserted		
+Token.Generic.Output	markup.output		
+Token.Generic.Prompt	markup.prompt		
+Token.Generic.Strong	markup.strong		
+Token.Generic.Subheading	markup.subheading		
+Token.Generic.Traceback	markup.traceback		
+Token.Generic.Underline	markup.emphasis		pygments-specific
+Token.Keyword	keyword		
+Token.Keyword.Constant	keyword.constant		
+Token.Keyword.Declaration	keyword.declaration		
+Token.Keyword.Namespace	keyword.namespace		
+Token.Keyword.Pseudo	keyword.pseudo		
+Token.Keyword.Reserved	keyword.reserved		
+Token.Keyword.Type	keyword.type		
+Token.Literal	literal		
+Token.Literal.Date	literal.date		
+Token.Literal.Number	number		
+Token.Literal.Number.Bin	number.binary		
+Token.Literal.Number.Float	number.float		
+Token.Literal.Number.Hex	number.hex		
+Token.Literal.Number.Integer	number.integer		
+Token.Literal.Number.Integer.Long	number.integer.long		
+Token.Literal.Number.Oct	number.octal		
+Token.Literal.String	string		
+Token.Literal.String.Affix	string.affix		
+Token.Literal.String.Backtick	string.quoted.backtick		
+Token.Literal.String.Char	string.char		
+Token.Literal.String.Delimiter	string.delimiter		
+Token.Literal.String.Doc	string.documentation		
+Token.Literal.String.Double	string.quoted.double		
+Token.Literal.String.Escape	string.escape		
+Token.Literal.String.Heredoc	string.heredoc		
+Token.Literal.String.Interpol	string.interpolation		
+Token.Literal.String.Other	string.other		
+Token.Literal.String.Regex	string.regexp		
+Token.Literal.String.Single	string.quoted.single		
+Token.Literal.String.Symbol	string.symbol		
+Token.Name	entity.name		
+Token.Name.Attribute	entity.name.attribute		
+Token.Name.BackslashReference	entity.name		pygments-specific
+Token.Name.Builtin	entity.name.builtin		
+Token.Name.Builtin.Articulation	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Clef	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Context	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.ContextProperty	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Dynamic	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Grob	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.GrobProperty	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.HeaderVariable	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.MarkupCommand	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.MusicCommand	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.MusicFunction	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.PaperVariable	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Pseudo	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.RepeatType	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Scale	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.SchemeBuiltin	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.SchemeFunction	entity.name.builtin		pygments-specific builtin
+Token.Name.Builtin.Translator	entity.name.builtin		pygments-specific builtin
+Token.Name.Class	entity.name.class		
+Token.Name.Constant	entity.name.constant		
+Token.Name.Decorator	entity.name.decorator		
+Token.Name.Entity	entity.name.entity		
+Token.Name.Exception	entity.name.exception		
+Token.Name.Function	entity.name.function		
+Token.Name.Function.Magic	entity.name.function.magic		
+Token.Name.Label	entity.name.label		
+Token.Name.Lvalue	entity.name.variable		pygments-specific
+Token.Name.Namespace	entity.name.namespace		
+Token.Name.Other	entity.name.other		
+Token.Name.Property	entity.name.property		
+Token.Name.Tag	entity.name.tag		
+Token.Name.Variable	entity.name.variable		
+Token.Name.Variable.Class	entity.name.variable.class		
+Token.Name.Variable.Global	entity.name.variable.global		
+Token.Name.Variable.Instance	entity.name.variable.instance		
+Token.Name.Variable.Magic	entity.name.variable.magic		
+Token.Operator	operator		
+Token.Operator.Word	operator.word		
+Token.Other	other		
+Token.Pitch	literal		pygments-specific
+Token.Punctuation	punctuation		
+Token.Punctuation.Marker	punctuation		pygments-specific
+Token.Text	text		
+Token.Text.Whitespace	whitespace		

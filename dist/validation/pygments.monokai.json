@@ -1,0 +1,11 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.monokai.css",
+  "ansi_snapshot": "dist/ansi/pygments.monokai.txt",
+  "html_preview": "dist/preview/pygments.monokai.html",
+  "print_css": "dist/print/pygments.monokai.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 4.59,
+  "roles_below_4_5": []
+}

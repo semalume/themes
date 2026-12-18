@@ -7,11 +7,14 @@ projections.
 ## Layout
 
 - `themes/*.slt` — theme DSL sources (`semalume_theme "<id>" { ... }`): 25 base themes extracted
-  from Rouge 5.1.0 (13 theme classes plus light/dark variants) and derived flavor themes
-  (`example-flavor.slt`, `bold-flavor.slt`) that start with `extends "<base-theme>"`. Each base
-  theme declares palette, selectors mapped to canonical semantic roles, named styles, fallback
-  style, media hints, and provenance (MIT + Pygments BSD-2-Clause notice).
+  from Rouge 5.1.0 (13 theme classes plus light/dark variants), 49 themes extracted from
+  Pygments 2.20.0 styles (`pygments.<style>.slt`, BSD-2-Clause), derived flavor themes
+  (`example-flavor.slt`, `bold-flavor.slt`) that start with `extends "<base-theme>"`, and the
+  Metanorma/OGC document themes. Each base theme declares palette, selectors mapped to canonical
+  semantic roles, named styles, fallback style, media hints, and provenance (Rouge MIT +
+  Pygments BSD-2-Clause notice as applicable).
 - `themes/mapping/rouge-tokens.tsv` — Rouge token taxonomy → Semalume semantic role mapping.
+- `themes/mapping/pygments-tokens.tsv` — Pygments token taxonomy → Semalume semantic role mapping.
 - `schema/` — JSON schemas for compiled theme packages (full text style property set:
   foreground/background/highlight, bold, italic, underline, overline, strikethrough, superscript,
   subscript, font family/style/weight/width, named style composition, `extends`).
@@ -61,6 +64,8 @@ language and resolved style expression) is projected by the `semalume-rs` engine
 
 ```sh
 ruby themes/tools/extract_rouge_themes.rb \
+  --vocabulary grammars/vocabulary/semalume-vocabulary.json
+ruby themes/tools/extract_pygments_themes.rb \
   --vocabulary grammars/vocabulary/semalume-vocabulary.json
 ruby -I semalume-ruby/lib -e 'require "semalume"; Semalume::CLI.run(%w[build --only themes --roots .])'
 ruby themes/tools/build_snapshots.rb --semalume-rs semalume-rs/target/release/semalume-rs
