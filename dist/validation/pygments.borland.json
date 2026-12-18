@@ -1,0 +1,17 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.borland.css",
+  "ansi_snapshot": "dist/ansi/pygments.borland.txt",
+  "html_preview": "dist/preview/pygments.borland.html",
+  "print_css": "dist/print/pygments.borland.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 1.92,
+  "roles_below_4_5": [
+    "entity.name.attribute",
+    "markup.heading",
+    "markup.output",
+    "markup.subheading",
+    "whitespace"
+  ]
+}

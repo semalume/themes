@@ -1,0 +1,11 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/ogc.css",
+  "ansi_snapshot": "dist/ansi/ogc.txt",
+  "html_preview": "dist/preview/ogc.html",
+  "print_css": "dist/print/ogc.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 5.77,
+  "roles_below_4_5": []
+}

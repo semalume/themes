@@ -1,0 +1,30 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.lovelace.css",
+  "ansi_snapshot": "dist/ansi/pygments.lovelace.txt",
+  "html_preview": "dist/preview/pygments.lovelace.html",
+  "print_css": "dist/print/pygments.lovelace.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 3.14,
+  "roles_below_4_5": [
+    "comment",
+    "comment.block",
+    "comment.documentation",
+    "comment.line",
+    "comment.preprocessor",
+    "comment.preprocessor.file",
+    "comment.special",
+    "entity.name.entity",
+    "entity.name.exception",
+    "entity.name.label",
+    "entity.name.namespace",
+    "entity.name.variable.global",
+    "invalid",
+    "punctuation",
+    "punctuation.delimiter",
+    "punctuation.indicator",
+    "string.escape",
+    "whitespace"
+  ]
+}

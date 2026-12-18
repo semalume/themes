@@ -1,0 +1,655 @@
+semalume_theme "pygments.material" {
+  name "pygments.material"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+
+  palette {
+  }
+
+  base {
+    foreground "#eeffff"
+    background "#263238"
+  }
+
+  selector "comment" {
+    source_token "Token.Comment"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.block" {
+    source_token "Token.Comment.Multiline"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.hashbang" {
+    source_token "Token.Comment.Hashbang"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.line" {
+    source_token "Token.Comment.Single"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.preprocessor" {
+    source_token "Token.Comment.Preproc"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.preprocessor.file" {
+    source_token "Token.Comment.PreprocFile"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "comment.special" {
+    source_token "Token.Comment.Special"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "entity.name" {
+    source_token "Token.Name"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.attribute" {
+    source_token "Token.Name.Attribute"
+    foreground "#bb80b3"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.builtin" {
+    source_token "Token.Name.Builtin.Pseudo"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.class" {
+    source_token "Token.Name.Class"
+    foreground "#ffcb6b"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.constant" {
+    source_token "Token.Name.Constant"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.decorator" {
+    source_token "Token.Name.Decorator"
+    foreground "#82aaff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.entity" {
+    source_token "Token.Name.Entity"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.exception" {
+    source_token "Token.Name.Exception"
+    foreground "#ffcb6b"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.function" {
+    source_token "Token.Name.Function"
+    foreground "#82aaff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.function.magic" {
+    source_token "Token.Name.Function.Magic"
+    foreground "#82aaff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.label" {
+    source_token "Token.Name.Label"
+    foreground "#82aaff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.namespace" {
+    source_token "Token.Name.Namespace"
+    foreground "#ffcb6b"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.other" {
+    source_token "Token.Name.Other"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.property" {
+    source_token "Token.Name.Property"
+    foreground "#ffcb6b"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.tag" {
+    source_token "Token.Name.Tag"
+    foreground "#ff5370"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable" {
+    source_token "Token.Name.Variable"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.class" {
+    source_token "Token.Name.Variable.Class"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.global" {
+    source_token "Token.Name.Variable.Global"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.instance" {
+    source_token "Token.Name.Variable.Instance"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.magic" {
+    source_token "Token.Name.Variable.Magic"
+    foreground "#82aaff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "invalid" {
+    source_token "Token.Error"
+    foreground "#ff5370"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword" {
+    source_token "Token.Keyword"
+    foreground "#bb80b3"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.constant" {
+    source_token "Token.Keyword.Constant"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.declaration" {
+    source_token "Token.Keyword.Declaration"
+    foreground "#bb80b3"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.namespace" {
+    source_token "Token.Keyword.Namespace"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "keyword.pseudo" {
+    source_token "Token.Keyword.Pseudo"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.reserved" {
+    source_token "Token.Keyword.Reserved"
+    foreground "#bb80b3"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword.type" {
+    source_token "Token.Keyword.Type"
+    foreground "#bb80b3"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "literal" {
+    source_token "Token.Literal"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "literal.date" {
+    source_token "Token.Literal.Date"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup" {
+    source_token "Token.Generic"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.deleted" {
+    source_token "Token.Generic.Deleted"
+    foreground "#ff5370"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.emphasis" {
+    source_token "Token.Generic.Emph"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.emphasis.strong" {
+    source_token "Token.Generic.EmphStrong"
+    foreground "#ffcb6b"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.error" {
+    source_token "Token.Generic.Error"
+    foreground "#ff5370"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.heading" {
+    source_token "Token.Generic.Heading"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.inserted" {
+    source_token "Token.Generic.Inserted"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.output" {
+    source_token "Token.Generic.Output"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.prompt" {
+    source_token "Token.Generic.Prompt"
+    foreground "#ffcb6b"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.strong" {
+    source_token "Token.Generic.Strong"
+    foreground "#ff5370"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.subheading" {
+    source_token "Token.Generic.Subheading"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.traceback" {
+    source_token "Token.Generic.Traceback"
+    foreground "#ff5370"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number" {
+    source_token "Token.Literal.Number"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.binary" {
+    source_token "Token.Literal.Number.Bin"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.float" {
+    source_token "Token.Literal.Number.Float"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.hex" {
+    source_token "Token.Literal.Number.Hex"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.integer" {
+    source_token "Token.Literal.Number.Integer"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.integer.long" {
+    source_token "Token.Literal.Number.Integer.Long"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.octal" {
+    source_token "Token.Literal.Number.Oct"
+    foreground "#f78c6c"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "operator" {
+    source_token "Token.Operator"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "operator.word" {
+    source_token "Token.Operator.Word"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "other" {
+    source_token "Token.Other"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "punctuation" {
+    source_token "Token.Punctuation"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string" {
+    source_token "Token.Literal.String"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.affix" {
+    source_token "Token.Literal.String.Affix"
+    foreground "#bb80b3"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.char" {
+    source_token "Token.Literal.String.Char"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.delimiter" {
+    source_token "Token.Literal.String.Delimiter"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.documentation" {
+    source_token "Token.Literal.String.Doc"
+    foreground "#546e7a"
+    background "#263238"
+    bold false
+    italic true
+    underline false
+  }
+  selector "string.escape" {
+    source_token "Token.Literal.String.Escape"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.heredoc" {
+    source_token "Token.Literal.String.Heredoc"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.interpolation" {
+    source_token "Token.Literal.String.Interpol"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.other" {
+    source_token "Token.Literal.String.Other"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted.backtick" {
+    source_token "Token.Literal.String.Backtick"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted.double" {
+    source_token "Token.Literal.String.Double"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted.single" {
+    source_token "Token.Literal.String.Single"
+    foreground "#c3e88d"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.regexp" {
+    source_token "Token.Literal.String.Regex"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.symbol" {
+    source_token "Token.Literal.String.Symbol"
+    foreground "#89ddff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "text" {
+    source_token "Token.Text"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  selector "whitespace" {
+    source_token "Token.Text.Whitespace"
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+  fallback "text" {
+    foreground "#eeffff"
+    background "#263238"
+    bold false
+    italic false
+    underline false
+  }
+
+  media {
+    html {
+      class_prefix "sl-"
+    }
+    print {
+      inherit "html"
+    }
+    ansi {
+      default_mode "truecolor"
+      modes "16" "256" "truecolor"
+    }
+  }
+
+  provenance {
+    attribution "Pygments style pygments.styles.material.MaterialStyle (BSD-2-Clause); extracted to a Semalume theme"
+    extracted_at "2026-12-18"
+    extraction "themes/tools/extract_pygments_themes.rb"
+    license "BSD-2-Clause"
+    pygments_class "pygments.styles.material.MaterialStyle"
+    pygments_name "material"
+    pygments_notice true
+    source_file "pygments/styles/material.py"
+    upstream "pygments"
+    upstream_version "2.20.0"
+  }
+}

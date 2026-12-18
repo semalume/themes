@@ -1,0 +1,13 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.github-dark.css",
+  "ansi_snapshot": "dist/ansi/pygments.github-dark.txt",
+  "html_preview": "dist/preview/pygments.github-dark.html",
+  "print_css": "dist/print/pygments.github-dark.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 4.12,
+  "roles_below_4_5": [
+    "whitespace"
+  ]
+}

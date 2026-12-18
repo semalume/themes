@@ -1,0 +1,27 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.inkpot.css",
+  "ansi_snapshot": "dist/ansi/pygments.inkpot.txt",
+  "html_preview": "dist/preview/pygments.inkpot.html",
+  "print_css": "dist/print/pygments.inkpot.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 1.03,
+  "roles_below_4_5": [
+    "comment.preprocessor",
+    "entity.name.constant",
+    "entity.name.decorator",
+    "entity.name.exception",
+    "entity.name.namespace",
+    "markup.deleted",
+    "markup.error",
+    "markup.heading",
+    "markup.prompt",
+    "markup.subheading",
+    "markup.traceback",
+    "operator",
+    "operator.word",
+    "string.documentation",
+    "whitespace"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "assets_present": true,
+  "css_snapshot": "dist/css/pygments.tango.css",
+  "ansi_snapshot": "dist/ansi/pygments.tango.txt",
+  "html_preview": "dist/preview/pygments.tango.html",
+  "print_css": "dist/print/pygments.tango.css",
+  "errors": [],
+  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "minimum_contrast": 1.0,
+  "roles_below_4_5": [
+    "entity.name.attribute",
+    "entity.name.entity",
+    "entity.name.label",
+    "markup.error",
+    "markup.inserted",
+    "operator",
+    "string",
+    "string.affix",
+    "string.char",
+    "string.delimiter",
+    "string.escape",
+    "string.heredoc",
+    "string.interpolation",
+    "string.other",
+    "string.quoted",
+    "string.quoted.backtick",
+    "string.quoted.double",
+    "string.quoted.single",
+    "string.regexp",
+    "string.symbol",
+    "whitespace"
+  ]
+}
