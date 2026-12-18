@@ -1,0 +1,59 @@
+name: ci
+
+# Validates theme sources without compiled artifacts or Rust binaries:
+# - schema/*.json parse as valid JSON and tools/*.rb pass `ruby -c`.
+# - Every themes/*.slt source compiles through the semalume-ruby ModelDSL
+#   compiler (same code path as `semalume build --only themes`) using the
+#   shared vocabulary from the grammars repository.
+#
+# Not run here: tools/build_snapshots.rb and tools/validate_flavors.rb need
+# compiled language/theme artifacts plus the semalume-rs binary and are
+# exercised by downstream integration, not this workflow.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Validate schema JSON and tool syntax
+        run: |
+          ruby -rjson -e 'Dir["schema/*.json"].sort.each { |f| JSON.parse(File.read(f)) }; puts "schema JSON ok"'
+          for file in tools/*.rb tools/lib/*.rb; do
+            ruby -c "$file" >/dev/null
+          done
+
+      - name: Compile all theme sources
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/themes-ci"
+          mkdir -p "$WORK/roots"
+          git clone --depth 1 https://github.com/semalume/grammars.git "$WORK/grammars"
+          git clone --depth 1 https://github.com/semalume/semalume-ruby.git "$WORK/semalume-ruby"
+          # The compiler expects <roots>/themes/themes/*.slt.
+          ln -s "$GITHUB_WORKSPACE" "$WORK/roots/themes"
+          ruby -I "$WORK/semalume-ruby/lib" "$WORK/semalume-ruby/exe/semalume" build \
+            --only themes \
+            --roots "$WORK/roots" \
+            --vocabulary "$WORK/grammars/vocabulary/semalume-vocabulary.json"
+          compiled=$(find "$WORK/roots/build/artifacts/themes" -maxdepth 1 -name '*.smlt.json' | wc -l)
+          sources=$(find themes -maxdepth 1 -name '*.slt' | wc -l)
+          test "$compiled" -eq "$sources"
+          echo "compiled $compiled theme sources"
