@@ -57,3 +57,11 @@ jobs:
           sources=$(find themes -maxdepth 1 -name '*.slt' | wc -l)
           test "$compiled" -eq "$sources"
           echo "compiled $compiled theme sources"
+
+      - name: Theme importer tests
+        env:
+          RUBYLIB: ${{ runner.temp }}/themes-ci/semalume-ruby/lib
+        run: |
+          set -euo pipefail
+          ruby tools/test_theme_importers.rb \
+            --vocabulary "$RUNNER_TEMP/themes-ci/grammars/vocabulary/semalume-vocabulary.json"

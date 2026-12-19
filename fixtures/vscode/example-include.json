@@ -1,0 +1,17 @@
+{
+  "name": "Example VS Code Extended",
+  "include": "./example.json",
+  "colors": {
+    "editor.foreground": "#e6e6e6"
+  },
+  "tokenColors": [
+    {
+      "name": "Keyword Override",
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#ff00ff",
+        "fontStyle": "bold"
+      }
+    }
+  ]
+}

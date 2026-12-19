@@ -15,13 +15,19 @@ projections.
   Pygments BSD-2-Clause notice as applicable).
 - `themes/mapping/rouge-tokens.tsv` — Rouge token taxonomy → Semalume semantic role mapping.
 - `themes/mapping/pygments-tokens.tsv` — Pygments token taxonomy → Semalume semantic role mapping.
+- `themes/mapping/textmate-scopes.tsv` — TextMate scope selectors (used by `.tmTheme` and VS Code
+  themes) → Semalume semantic role mapping.
+- `themes/mapping/prism-tokens.tsv` — Prism CSS token classes → Semalume semantic role mapping.
+- `fixtures/` — importer fixture themes (`textmate/example.tmTheme`, `vscode/example.json` +
+  `example-include.json`, `prism/example.css`).
 - `schema/` — JSON schemas for compiled theme packages (full text style property set:
   foreground/background/highlight, bold, italic, underline, overline, strikethrough, superscript,
   subscript, font family/style/weight/width, named style composition, `extends`).
 - `dist/` — deterministic projection snapshots per compiled theme: `css/`, `ansi/`, `print/`,
   `preview/` (self-contained HTML previews), and `validation/` (per-theme + summary contrast
   reports).
-- `tools/` — extractor (emits `.slt` DSL sources), snapshot builder, and flavor validator.
+- `tools/` — extractors and ecosystem importers (Rouge, Pygments, TextMate/VS Code, Prism), snapshot
+  builder, flavor validator, and importer tests.
 
 Compiled theme packages (`kind: "semalume.theme"`) are build outputs written by
 `semalume build --only themes` to `../build/artifacts/themes/<id>.smlt.json`. Derived themes
@@ -76,3 +82,42 @@ ruby themes/tools/validate_flavors.rb
 snapshots to `themes/dist/`. `validate_flavors.rb` proves two derived flavors (underline vs
 bold+recolor) render differently across HTML+CSS, ANSI, the medium-neutral presentation, LaTeX,
 PDF, and DOCX while sharing the same grammar/semantics packages.
+
+## Ecosystem theme importers
+
+Importers convert external editor/theme formats into `.slt` sources, mapping their token
+taxonomies onto canonical Semalume roles through the TSV mapping tables and emitting the
+canonical `semalume.theme` envelope via `Semalume::ModelDSL.theme_to_dsl` (with a compile
+round-trip checksum check):
+
+```sh
+# TextMate .tmTheme XML plist
+ruby tools/import_tmtheme.rb --input theme.tmTheme --id tmtheme.mytheme \
+  --license MIT --attribution "My Theme (MIT)" \
+  --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
+
+# VS Code theme JSON (tokenColors; include chains are merged automatically)
+ruby tools/import_tmtheme.rb --input mytheme.json --id vscode.mytheme \
+  --license MIT --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
+
+# Prism CSS theme (code[class*="language-"] base + .token.<name> rules)
+ruby tools/import_prism.rb --input prism-mytheme.css --id prism.mytheme \
+  --license MIT --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
+```
+
+Both importers accept `--out-dir`, `--name`, `--mapping`, `--upstream`,
+`--upstream-version`, `--extracted-at`, and optional `--id` (defaults to
+`tmtheme.<slug>` / `vscode.<slug>` / `prism.<slug>`). Repeated rules are resolved per role by
+scope specificity and later-rule order (TextMate longest matching mapping prefix; Prism class
+count), merging declarations. Context-scoped Prism selectors (descendant selectors such as
+`.language-css .token.string`) are skipped because Semalume selectors are language-neutral.
+Pygments and Rouge themes are covered by `extract_pygments_themes.rb` and
+`extract_rouge_themes.rb` above; their mapping tables double as the semantic-role contract.
+
+Run the importer tests (fixtures compile to the expected role styles, provenance and role
+coverage; HTML/CSS render smoke when a `semalume-rs` binary and build artifacts are present):
+
+```sh
+ruby tools/test_theme_importers.rb \
+  --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
+```
