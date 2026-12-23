@@ -1,0 +1,30 @@
+name: Theme proposal
+description: Propose a new default theme for the Semalume theme registry
+title: "[theme] "
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Theme name or source
+      placeholder: e.g. One Dark Pro, Solarized Light, TextMate theme link
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why it should be a default theme
+      description: What makes it useful or distinctive for scientific/technical publishing?
+  - type: textarea
+    id: palette
+    attributes:
+      label: Palette or preview link
+      description: Hex swatches, upstream palette, or a preview screenshot/link.
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Roles and media to cover
+      description: Roles/modifiers, HTML/CSS, print/PDF, ANSI, editor tokens, light/dark, accessibility notes.
+  - type: input
+    id: license
+    attributes:
+      label: Source license / attribution
