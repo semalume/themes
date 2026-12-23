@@ -24,8 +24,11 @@ projections.
   foreground/background/highlight, bold, italic, underline, overline, strikethrough, superscript,
   subscript, font family/style/weight/width, named style composition, `extends`).
 - `dist/` — deterministic projection snapshots per compiled theme: `css/`, `ansi/`, `print/`,
-  `preview/` (self-contained HTML previews), and `validation/` (per-theme + summary contrast
-  reports).
+  `preview/` (self-contained HTML previews on each theme's own background), and `validation/`
+  (per-theme + summary reports: canonical checksum verification, print-media presence,
+  snapshot asset presence, and informational WCAG contrast ratios). Contrast is report-only
+  by default — upstream Rouge/Pygments themes are not WCAG-tuned, and the report is not an
+  accessibility certification; pass `--contrast-gate 4.5` to enforce a minimum ratio.
 - `tools/` — extractors and ecosystem importers (Rouge, Pygments, TextMate/VS Code, Prism), snapshot
   builder, flavor validator, and importer tests.
 
