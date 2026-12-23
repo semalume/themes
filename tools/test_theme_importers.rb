@@ -41,19 +41,18 @@ module TestThemeImporters
     failures << message unless condition
   end
 
-  def check_fixture(script:, input:, id:, vocabulary:, out_dir:, failures:)
+  def check_fixture(script:, input:, id:, vocabulary:, out_dir:, failures:, report: nil)
     dsl_path = File.join(out_dir, "#{id}.slt")
-    run_importer(
-      script,
-      [
-        "--input", input,
-        "--out-dir", out_dir,
-        "--id", id,
-        "--license", "CC0-1.0",
-        "--extracted-at", "2026-12-19",
-        "--vocabulary", vocabulary.path,
-      ]
-    )
+    args = [
+      "--input", input,
+      "--out-dir", out_dir,
+      "--id", id,
+      "--license", "CC0-1.0",
+      "--extracted-at", "2026-12-19",
+      "--vocabulary", vocabulary.path,
+    ]
+    args += ["--report", report] if report
+    run_importer(script, args)
     expect(File.file?(dsl_path), "#{id}: .slt emitted", failures)
     return nil unless File.file?(dsl_path)
 
@@ -109,6 +108,13 @@ module TestThemeImporters
 
     vocabulary = Semalume::Vocabulary.load(options[:vocabulary])
     failures = []
+
+    [["prism-tokens.tsv", "prism"], ["textmate-scopes.tsv", "textmate"]].each do |name, label|
+      path = ThemeImport.default_mapping(name)
+      expect(path.start_with?(ThemeImport.grammars_root), "#{label}: mapping sourced from grammars root (#{path})", failures)
+      expect(File.file?(path), "#{label}: shared mapping exists at #{path}", failures)
+      expect(!File.exist?(File.join(ROOT, "mapping", name)), "#{label}: no duplicate mapping table in themes/mapping", failures)
+    end
 
     Dir.mktmpdir("semalume-theme-import") do |out_dir|
       tmtheme = check_fixture(
@@ -207,7 +213,69 @@ module TestThemeImporters
         render_check(prism, binary: options[:render_bin], artifacts_dir: options[:artifacts_dir], failures: failures)
       end
 
-      [tmtheme, vscode, included, prism].compact.each do |theme|
+      lossy_prism_report = File.join(out_dir, "prism.lossy.report.json")
+      lossy_prism = check_fixture(
+        script: "import_prism.rb",
+        input: File.join(FIXTURES, "prism", "lossy.css"),
+        id: "prism.lossy",
+        vocabulary: vocabulary,
+        out_dir: out_dir,
+        failures: failures,
+        report: lossy_prism_report
+      )
+      if lossy_prism
+        map = selector_map(lossy_prism)
+        expect(map.dig("keyword", "style", "foreground") == "#c678dd", "prism lossy: valid selector imported", failures)
+        expect(map.dig("comment", "style", "foreground") == "#000000", "prism lossy: dropped colour falls back to base", failures)
+        expect(lossy_prism["base"] == { "foreground" => "#000000", "background" => "#ffffff" }, "prism lossy: defaulted base", failures)
+        expect(!lossy_prism["palette"].empty?, "prism lossy: palette populated", failures)
+        if File.file?(lossy_prism_report)
+          report = JSON.parse(File.read(lossy_prism_report))
+          losses = report["losses"]
+          expect(report["kind"] == "semalume.theme-import-report", "prism lossy: report kind", failures)
+          expect(report["lossy"] == true, "prism lossy: report lossy flag", failures)
+          expect(losses.dig("skipped_selectors", "by_reason", "descendant-selector") == 1, "prism lossy: descendant selector reported", failures)
+          expect(losses.dig("skipped_selectors", "by_reason", "non-token-selector") == 1, "prism lossy: non-token selector reported", failures)
+          expect(Array(losses.dig("unmapped_tokens", "examples")).include?("weird-token"), "prism lossy: unmapped token reported", failures)
+          expect(losses.dig("unsupported_colors", "by_reason", "hsl") == 1, "prism lossy: hsl() colour reported", failures)
+          expect(losses.dig("unsupported_colors", "by_reason", "custom-property") == 1, "prism lossy: var() colour reported", failures)
+          expect(losses.dig("unsupported_colors", "by_reason", "named-color") == 1, "prism lossy: named colour reported", failures)
+        else
+          expect(false, "prism lossy: report written", failures)
+        end
+      end
+
+      lossy_tm_report = File.join(out_dir, "vscode.lossy.report.json")
+      lossy_tm = check_fixture(
+        script: "import_tmtheme.rb",
+        input: File.join(FIXTURES, "vscode", "lossy.json"),
+        id: "vscode.lossy",
+        vocabulary: vocabulary,
+        out_dir: out_dir,
+        failures: failures,
+        report: lossy_tm_report
+      )
+      if lossy_tm
+        map = selector_map(lossy_tm)
+        expect(map.dig("comment.line", "style", "foreground") == "#6a9955", "tmtheme lossy: descendant scope last component still mapped", failures)
+        expect(map.dig("keyword", "style", "foreground") == "#c678dd", "tmtheme lossy: valid scope imported", failures)
+        expect(!lossy_tm["palette"].empty?, "tmtheme lossy: palette populated", failures)
+        if File.file?(lossy_tm_report)
+          report = JSON.parse(File.read(lossy_tm_report))
+          losses = report["losses"]
+          expect(report["kind"] == "semalume.theme-import-report", "tmtheme lossy: report kind", failures)
+          expect(report["lossy"] == true, "tmtheme lossy: report lossy flag", failures)
+          expect(losses.dig("scope_context_dropped", "by_reason", "descendant-scope") == 1, "tmtheme lossy: descendant scope reported", failures)
+          expect(Array(losses.dig("unmapped_scopes", "examples")).include?("mystery.scope"), "tmtheme lossy: unmapped scope reported", failures)
+          expect(losses.dig("ignored_semantic_token_colors", "count") == 2, "tmtheme lossy: semanticTokenColors reported", failures)
+          expect(losses.dig("defaulted_base", "count") == 2, "tmtheme lossy: defaulted base reported", failures)
+        else
+          expect(false, "tmtheme lossy: report written", failures)
+        end
+      end
+
+      [tmtheme, vscode, included, prism, lossy_prism, lossy_tm].compact.each do |theme|
+        expect(!theme["palette"].empty?, "#{theme['id']}: palette populated", failures)
         theme["selectors"].each do |selector|
           expect(
             vocabulary.role?(selector["role"]),

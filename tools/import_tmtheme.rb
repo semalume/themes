@@ -3,13 +3,16 @@
 
 # Imports TextMate/VS Code colour themes (.tmTheme XML plist or VS Code theme
 # JSON) into Semalume theme DSL sources (.slt) through the shared
-# TextMate-scope -> semantic-role mapping table (mapping/textmate-scopes.tsv).
+# TextMate-scope -> semantic-role mapping table
+# (grammars/mapping/ecosystem/textmate-scopes.tsv — single source of truth).
 #
 # Repeated rules are resolved to one selector per (role, modifiers) pair by
 # scope specificity (deepest matching mapping prefix) then later-rule order,
 # mirroring TextMate's selector precedence. The emitted theme round-trips
 # through Semalume::ModelDSL.theme_to_dsl / compile_theme with an identical
-# checksum.
+# checksum. Unmapped scopes, discarded descendant-scope contexts, defaulted
+# base colours and unimported VS Code semanticTokenColors are reported
+# (stderr warnings plus an optional JSON manifest via --report PATH).
 
 require "date"
 require "json"
@@ -19,7 +22,7 @@ require_relative "lib/theme_import"
 
 module ImportTmTheme
   ROOT = File.expand_path("..", __dir__)
-  DEFAULT_MAPPING = File.join(ROOT, "mapping", "textmate-scopes.tsv")
+  DEFAULT_MAPPING = ThemeImport.default_mapping("textmate-scopes.tsv")
 
   module_function
 
@@ -139,6 +142,7 @@ module ImportTmTheme
   end
 
   def build_theme(id:, name:, entries:, mapping:, vocabulary_version:, provenance:)
+    losses = ThemeImport.new_loss_report
     base_settings = {}
     records = []
     order = 0
@@ -150,8 +154,14 @@ module ImportTmTheme
         next
       end
       selectors.each do |selector|
+        if selector.match?(/\s+/)
+          ThemeImport.record_loss(losses, "scope_context_dropped", selector, reason: "descendant-scope")
+        end
         matched = match_role(selector, mapping)
-        next if matched.nil?
+        if matched.nil?
+          ThemeImport.record_loss(losses, "unmapped_scopes", selector)
+          next
+        end
 
         records << {
           order: order,
@@ -168,11 +178,13 @@ module ImportTmTheme
     background = if base_settings["background"]
                    ThemeImport.normalize_color(base_settings["background"])
                  else
+                   ThemeImport.record_loss(losses, "defaulted_base", "background")
                    "#ffffff"
                  end
     foreground = if base_settings["foreground"]
                    ThemeImport.normalize_color(base_settings["foreground"])
                  else
+                   ThemeImport.record_loss(losses, "defaulted_base", "foreground")
                    ThemeImport.contrast_foreground(background)
                  end
     base = { "foreground" => foreground, "background" => background }
@@ -219,7 +231,7 @@ module ImportTmTheme
       "italic" => base_flags[:italic],
       "underline" => base_flags[:underline]
     )
-    ThemeImport.build_envelope(
+    envelope = ThemeImport.build_envelope(
       id: id,
       name: name,
       vocabulary_version: vocabulary_version,
@@ -228,6 +240,7 @@ module ImportTmTheme
       fallback_style: fallback_style,
       provenance: provenance
     )
+    [envelope, losses]
   end
 
   def main(argv)
@@ -250,6 +263,7 @@ module ImportTmTheme
       parser.on("--upstream-version VERSION") { |value| options[:upstream_version] = value }
       parser.on("--attribution TEXT") { |value| options[:attribution] = value }
       parser.on("--extracted-at DATE") { |value| options[:extracted_at] = value }
+      parser.on("--report PATH") { |value| options[:report] = value }
       parser.on("--extract") do
         puts "import_tmtheme: import .tmTheme plist / VS Code JSON themes to .slt"
         exit 0
@@ -282,7 +296,7 @@ module ImportTmTheme
       "license" => options[:license],
       "attribution" => options[:attribution] || "#{upstream} theme #{name}; imported to a Semalume theme",
     }
-    envelope = build_theme(
+    envelope, losses = build_theme(
       id: id,
       name: name,
       entries: entries,
@@ -290,7 +304,19 @@ module ImportTmTheme
       vocabulary_version: vocabulary["version"],
       provenance: provenance
     )
+    if raw.is_a?(Hash) && raw["semanticTokenColors"].is_a?(Hash)
+      raw["semanticTokenColors"].keys.each do |key|
+        ThemeImport.record_loss(losses, "ignored_semantic_token_colors", key.to_s)
+      end
+    end
     path = ThemeImport.write_dsl(envelope, out_dir: options[:out_dir], vocabulary_path: options[:vocabulary])
+    report = ThemeImport.build_report(
+      id: id,
+      source: File.basename(options[:input]),
+      selectors: envelope["selectors"].length,
+      losses: losses
+    )
+    ThemeImport.publish_report(report, tool: "import_tmtheme", path: options[:report])
     puts "imported #{options[:input]} -> #{path} (#{envelope['selectors'].length} selectors)"
   end
 end

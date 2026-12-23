@@ -15,9 +15,9 @@ projections.
   Pygments BSD-2-Clause notice as applicable).
 - `themes/mapping/rouge-tokens.tsv` — Rouge token taxonomy → Semalume semantic role mapping.
 - `themes/mapping/pygments-tokens.tsv` — Pygments token taxonomy → Semalume semantic role mapping.
-- `themes/mapping/textmate-scopes.tsv` — TextMate scope selectors (used by `.tmTheme` and VS Code
-  themes) → Semalume semantic role mapping.
-- `themes/mapping/prism-tokens.tsv` — Prism CSS token classes → Semalume semantic role mapping.
+  The TextMate-scope and Prism-token mapping tables are not duplicated here: both importers read
+  the single source of truth in `grammars/mapping/ecosystem/{textmate-scopes,prism-tokens}.tsv`
+  (override with `--mapping` or `SEMALUME_GRAMMARS`).
 - `fixtures/` — importer fixture themes (`textmate/example.tmTheme`, `vscode/example.json` +
   `example-include.json`, `prism/example.css`).
 - `schema/` — JSON schemas for compiled theme packages (full text style property set:
@@ -109,11 +109,19 @@ ruby tools/import_prism.rb --input prism-mytheme.css --id prism.mytheme \
 ```
 
 Both importers accept `--out-dir`, `--name`, `--mapping`, `--upstream`,
-`--upstream-version`, `--extracted-at`, and optional `--id` (defaults to
+`--upstream-version`, `--extracted-at`, `--report PATH`, and optional `--id` (defaults to
 `tmtheme.<slug>` / `vscode.<slug>` / `prism.<slug>`). Repeated rules are resolved per role by
 scope specificity and later-rule order (TextMate longest matching mapping prefix; Prism class
 count), merging declarations. Context-scoped Prism selectors (descendant selectors such as
 `.language-css .token.string`) are skipped because Semalume selectors are language-neutral.
+
+Importers report lossiness instead of dropping constructs silently: stderr warnings plus an
+optional `semalume.theme-import-report` JSON manifest (`--report PATH`, `.lossy` flag and
+per-bucket `count`/`examples`/`by_reason`) listing skipped selectors (descendant/non-token),
+unmapped Prism tokens, unmapped TextMate scopes, discarded descendant-scope contexts, unsupported
+colour values (Prism `hsl()`, named colours, `var()` custom properties are dropped and fall back
+to the base colour), defaulted base colours, and unimported VS Code `semanticTokenColors`.
+Imported themes derive a populated `palette` from the colours actually used.
 Pygments and Rouge themes are covered by `extract_pygments_themes.rb` and
 `extract_rouge_themes.rb` above; their mapping tables double as the semantic-role contract.
 

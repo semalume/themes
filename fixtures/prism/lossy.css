@@ -1,0 +1,26 @@
+/* Lossiness fixture: constructs the prism importer cannot express */
+body {
+  color: red;
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: var(--foreground);
+  background: hsl(0, 0%, 12%);
+}
+
+.parent .token.string {
+  color: #ffffff;
+}
+
+.token.comment {
+  color: red;
+}
+
+.token.keyword {
+  color: #c678dd;
+}
+
+.token.weird-token {
+  color: #123456;
+}

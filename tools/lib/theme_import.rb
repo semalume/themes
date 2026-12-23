@@ -72,6 +72,69 @@ module ThemeImport
     }
   end
 
+  def build_palette(base_style, selectors)
+    colors = [base_style["foreground"], base_style["background"]]
+    selectors.each do |entry|
+      style = entry["style"] || {}
+      colors << style["foreground"] << style["background"]
+    end
+    normalized = colors.compact.map { |color| normalize_color(color) }
+                       .select { |color| color.match?(/\A#[0-9a-f]{6}([0-9a-f]{2})?\z/) }
+    normalized.uniq.sort.map { |color| { "name" => "color-#{color.delete_prefix('#')}", "value" => color } }
+  end
+
+  LOSS_EXAMPLE_LIMIT = 20
+
+  def new_loss_report
+    {}
+  end
+
+  def record_loss(report, bucket, value, reason: nil)
+    entry = (report[bucket] ||= { "count" => 0, "examples" => [] })
+    entry["count"] += 1
+    if reason
+      by_reason = (entry["by_reason"] ||= {})
+      by_reason[reason] = by_reason.fetch(reason, 0) + 1
+    end
+    examples = entry["examples"]
+    examples << value if examples.length < LOSS_EXAMPLE_LIMIT && !examples.include?(value)
+  end
+
+  def lossy?(report)
+    report.any? do |_bucket, entry|
+      entry.is_a?(Hash) ? entry["count"].to_i.positive? : Array(entry).any?
+    end
+  end
+
+  def loss_summary(report)
+    report.filter_map do |bucket, entry|
+      next unless entry.is_a?(Hash) ? entry["count"].to_i.positive? : Array(entry).any?
+
+      count = entry.is_a?(Hash) ? entry["count"] : Array(entry).length
+      "#{bucket}=#{count}"
+    end.join(", ")
+  end
+
+  def build_report(id:, source:, selectors:, losses:)
+    {
+      "kind" => "semalume.theme-import-report",
+      "schema_version" => "1.0.0",
+      "theme_id" => id,
+      "source_file" => source,
+      "selectors" => selectors,
+      "lossy" => lossy?(losses),
+      "losses" => losses,
+    }
+  end
+
+  def publish_report(report, tool:, path: nil)
+    if path && !path.empty?
+      FileUtils.mkdir_p(File.dirname(File.expand_path(path)))
+      File.write(path, JSON.pretty_generate(report) + "\n")
+    end
+    warn "#{tool}: import losses (#{loss_summary(report['losses'])}) for #{report['theme_id']}" if report["lossy"]
+  end
+
   def build_envelope(id:, name:, vocabulary_version:, base:, selectors:, provenance:, fallback_style: nil)
     base_style = {
       "foreground" => normalize_color(base[:foreground] || base["foreground"] || "#000000"),
@@ -80,6 +143,9 @@ module ThemeImport
     fallback =
       fallback_style ||
       base_style.merge("bold" => false, "italic" => false, "underline" => false)
+    sorted_selectors = selectors.sort_by do |entry|
+      [entry["role"], Array(entry["modifiers"]).join("."), entry["source_token"].to_s]
+    end
     {
       "kind" => "semalume.theme",
       "schema_version" => "1.0.0",
@@ -88,11 +154,9 @@ module ThemeImport
       "version" => "1.0.0",
       "vocabulary_version" => vocabulary_version,
       "variant_of" => nil,
-      "palette" => [],
+      "palette" => build_palette(base_style, sorted_selectors),
       "base" => base_style,
-      "selectors" => selectors.sort_by do |entry|
-        [entry["role"], Array(entry["modifiers"]).join("."), entry["source_token"].to_s]
-      end,
+      "selectors" => sorted_selectors,
       "fallback" => { "role" => "text", "style" => fallback },
       "media" => {
         "html" => { "class_prefix" => "sl-" },
@@ -127,10 +191,23 @@ module ThemeImport
     text.empty? ? "theme" : text
   end
 
+  # Root of the sibling grammars checkout (single source of truth for the
+  # shared ecosystem mapping tables and the vocabulary).
+  def grammars_root
+    env = ENV["SEMALUME_GRAMMARS"]
+    return env if env && !env.empty?
+
+    File.expand_path("../../../grammars", __dir__)
+  end
+
   def default_vocabulary_path
     env = ENV["SEMALUME_VOCABULARY"]
     return env if env && !env.empty?
 
-    File.expand_path("../../../grammars/vocabulary/semalume-vocabulary.json", __dir__)
+    File.join(grammars_root, "vocabulary", "semalume-vocabulary.json")
+  end
+
+  def default_mapping(name)
+    File.join(grammars_root, "mapping", "ecosystem", name)
   end
 end
