@@ -1,0 +1,32 @@
+{
+  "name": "Lossy VS Code",
+  "tokenColors": [
+    {
+      "name": "Contextual",
+      "scope": "source.js comment.line",
+      "settings": {
+        "foreground": "#6a9955"
+      }
+    },
+    {
+      "name": "Mystery",
+      "scope": "mystery.scope",
+      "settings": {
+        "foreground": "#ff0000"
+      }
+    },
+    {
+      "name": "Keyword",
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#c678dd"
+      }
+    }
+  ],
+  "semanticTokenColors": {
+    "variable.readonly": "#ff0000",
+    "class": {
+      "foreground": "#00ff00"
+    }
+  }
+}

@@ -3,12 +3,15 @@
 
 # Imports Prism CSS themes (code[class*="language-"] base rules plus
 # .token.<name> rules) into Semalume theme DSL sources (.slt) through the
-# shared Prism-token -> semantic-role mapping table (mapping/prism-tokens.tsv).
+# shared Prism-token -> semantic-role mapping table
+# (grammars/mapping/ecosystem/prism-tokens.tsv — single source of truth).
 #
 # Rules are resolved per (role, modifiers) by merging declarations in
 # specificity order (more classes win, later rules override), then normalized
 # into the canonical semalume.theme envelope and emitted with a compile
-# round-trip checksum check.
+# round-trip checksum check. Dropped selectors, unmapped tokens and
+# unsupported colour values are reported (stderr warnings plus an optional
+# JSON manifest via --report PATH).
 
 require "date"
 require "json"
@@ -17,7 +20,7 @@ require_relative "lib/theme_import"
 
 module ImportPrism
   ROOT = File.expand_path("..", __dir__)
-  DEFAULT_MAPPING = File.join(ROOT, "mapping", "prism-tokens.tsv")
+  DEFAULT_MAPPING = ThemeImport.default_mapping("prism-tokens.tsv")
 
   module_function
 
@@ -59,6 +62,30 @@ module ImportPrism
       return color if color
     end
     nil
+  end
+
+  def color_loss_reason(value)
+    text = value.to_s.strip
+    return nil if text.empty?
+    return nil if text.match?(/\A(none|transparent|inherit|initial|unset|currentcolor)\z/i)
+    return nil unless css_color(text).nil?
+    return "custom-property" if text.match?(/var\(/i)
+    return "hsl" if text.match?(/\bhsla?\(/i)
+    return "named-color" if text.match?(/\A[a-z]+\z/i)
+
+    "unparsed"
+  end
+
+  def note_unsupported_colors(losses, declarations)
+    %w[color background-color background].each do |property|
+      next unless declarations.key?(property)
+
+      value = declarations[property]
+      reason = color_loss_reason(value)
+      next if reason.nil?
+
+      ThemeImport.record_loss(losses, "unsupported_colors", "#{property}: #{value}", reason: reason)
+    end
   end
 
   def parse_css_rules(text)
@@ -117,14 +144,20 @@ module ImportPrism
   end
 
   def build_theme(id:, name:, rules:, mapping:, vocabulary_version:, provenance:)
+    losses = ThemeImport.new_loss_report
     base_background = nil
     base_foreground = nil
     records = []
     order = 0
     rules.each do |rule|
       declarations = rule[:declarations]
+      colors_noted = false
       rule[:selectors].each do |selector|
         if base_selector?(selector)
+          unless colors_noted
+            note_unsupported_colors(losses, declarations)
+            colors_noted = true
+          end
           foreground = css_color(declarations["color"])
           background = css_color(declarations["background-color"] || declarations["background"])
           base_foreground = foreground if foreground
@@ -133,10 +166,28 @@ module ImportPrism
           next
         end
         classes = token_key_for(selector)
-        next if classes.nil?
+        if classes.nil?
+          reason =
+            if selector.match?(/\s/) && selector.include?(".token")
+              "descendant-selector"
+            elsif selector.include?(".token")
+              "unclassified-token-selector"
+            else
+              "non-token-selector"
+            end
+          ThemeImport.record_loss(losses, "skipped_selectors", selector, reason: reason)
+          next
+        end
 
         matched = match_token(classes, mapping)
-        next if matched.nil?
+        if matched.nil?
+          ThemeImport.record_loss(losses, "unmapped_tokens", classes.join("."))
+          next
+        end
+        unless colors_noted
+          note_unsupported_colors(losses, declarations)
+          colors_noted = true
+        end
 
         records << {
           order: order,
@@ -168,7 +219,7 @@ module ImportPrism
       flags = declaration_flags(merged_declarations)
       style = ThemeImport.build_style(
         {
-          foreground: merged_declarations["color"],
+          foreground: css_color(merged_declarations["color"]),
           background: css_color(merged_declarations["background-color"] || merged_declarations["background"]),
           bold: flags[:bold],
           italic: flags[:italic],
@@ -184,7 +235,7 @@ module ImportPrism
       }
     end
 
-    ThemeImport.build_envelope(
+    envelope = ThemeImport.build_envelope(
       id: id,
       name: name,
       vocabulary_version: vocabulary_version,
@@ -192,6 +243,7 @@ module ImportPrism
       selectors: selectors,
       provenance: provenance
     )
+    [envelope, losses]
   end
 
   def main(argv)
@@ -214,6 +266,7 @@ module ImportPrism
       parser.on("--upstream-version VERSION") { |value| options[:upstream_version] = value }
       parser.on("--attribution TEXT") { |value| options[:attribution] = value }
       parser.on("--extracted-at DATE") { |value| options[:extracted_at] = value }
+      parser.on("--report PATH") { |value| options[:report] = value }
       parser.on("--extract") do
         puts "import_prism: import Prism CSS themes to .slt"
         exit 0
@@ -241,7 +294,7 @@ module ImportPrism
       "license" => options[:license],
       "attribution" => options[:attribution] || "#{upstream} theme #{name}; imported to a Semalume theme",
     }
-    envelope = build_theme(
+    envelope, losses = build_theme(
       id: id,
       name: name,
       rules: rules,
@@ -250,6 +303,13 @@ module ImportPrism
       provenance: provenance
     )
     path = ThemeImport.write_dsl(envelope, out_dir: options[:out_dir], vocabulary_path: options[:vocabulary])
+    report = ThemeImport.build_report(
+      id: id,
+      source: File.basename(options[:input]),
+      selectors: envelope["selectors"].length,
+      losses: losses
+    )
+    ThemeImport.publish_report(report, tool: "import_prism", path: options[:report])
     puts "imported #{options[:input]} -> #{path} (#{envelope['selectors'].length} selectors)"
   end
 end

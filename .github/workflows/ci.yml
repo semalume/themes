@@ -61,6 +61,7 @@ jobs:
       - name: Theme importer tests
         env:
           RUBYLIB: ${{ runner.temp }}/themes-ci/semalume-ruby/lib
+          SEMALUME_GRAMMARS: ${{ runner.temp }}/themes-ci/grammars
         run: |
           set -euo pipefail
           ruby tools/test_theme_importers.rb \
