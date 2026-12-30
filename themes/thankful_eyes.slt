@@ -4,8 +4,10 @@ semalume_theme "thankful_eyes" {
   vocabulary_version "1.0.0"
 
   palette {
+    entry "999999" "#999999"
     entry "aluminum1" "#fefeec"
     entry "backlit" "#4df4ff"
+    entry "bbbbbb" "#bbbbbb"
     entry "butter3" "#c4a000"
     entry "chilly" "#a8e1fe"
     entry "cool_as_ice" "#6c8b9f"

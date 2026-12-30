@@ -1,84 +1,24 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Generates deterministic CSS/ANSI snapshots and validation/contrast receipts
-# for every sealed theme artifact. Writes only to the explicit --out-dir.
+# Generates deterministic CSS/ANSI/preview/print snapshots and validation
+# receipts for every compiled theme artifact. Writes only to the explicit
+# --out-dir. Validation shares tools/lib/theme_validation.rb with the CI gate:
+# strict schema/checksum/media/variant/swatch checks, resolved role contrast in
+# HTML and print media, and the documented exception policy.
 
-require "digest"
 require "fileutils"
-
 require "json"
 require "open3"
 require "optparse"
 require "tempfile"
-require "tmpdir"
 
-begin
-  $LOAD_PATH.unshift(File.expand_path("../../semalume-ruby/lib", __dir__))
-  require "semalume"
-rescue LoadError
-  # Canonical checksum verification needs the semalume-ruby compiler; the
-  # report records the skip honestly instead of claiming a verification.
-end
+require_relative "lib/theme_validation"
 
 module ThemeSnapshots
+  ROOT = File.expand_path("..", __dir__)
+
   module_function
-
-  def wcag_luminance(hex)
-    rgb = hex.delete_prefix("#")[0, 6].scan(/../).map { |part| part.to_i(16) / 255.0 }
-    channels = rgb.map { |c| c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055)**2.4 }
-    0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
-  end
-
-  def contrast(foreground, background)
-    return nil unless foreground && background
-
-    l1 = wcag_luminance(foreground)
-    l2 = wcag_luminance(background)
-    l1, l2 = [l1, l2].max, [l1, l2].min
-    ((l1 + 0.05) / (l2 + 0.05)).round(2)
-  end
-
-  def resolve(theme, vocabulary, role)
-    chain = []
-    current = role
-    seen = {}
-    while current && !seen[current]
-      seen[current] = true
-      chain.unshift(current)
-      info = vocabulary["roles"].find { |item| item["name"] == current }
-      current = info && info["parent"]
-    end
-    style = theme.dig("fallback", "style") || {}
-    chain.each do |name|
-      selector = theme["selectors"].find { |item| item["role"] == name }
-      style = style.merge(selector["style"]) if selector
-    end
-    style
-  end
-
-  # The theme package `checksum` is the canonical checksum of the envelope
-  # without the checksum field; a bare `sha256:` prefix proves nothing.
-  def checksum_error(theme)
-    declared = theme["checksum"].to_s
-    return "checksum missing or malformed" unless declared.match?(/\Asha256:[0-9a-f]{64}\z/)
-
-    return nil unless defined?(Semalume::CanonicalJSON)
-
-    recomputed = Semalume::CanonicalJSON.with_checksum(theme.reject { |key, _value| key == "checksum" })
-    recomputed["checksum"] == declared ? nil : "canonical checksum mismatch"
-  rescue StandardError => error
-    "checksum verification failed: #{error.class}: #{error.message}"
-  end
-
-  def preview_background(theme)
-    theme.dig("base", "background") || theme.dig("fallback", "style", "background") || "#ffffff"
-  end
-
-  def print_media(theme)
-    media = theme.dig("media", "print")
-    media ? media["inherit"] || "declared" : nil
-  end
 
   def run(*command)
     stdout, stderr, status = Open3.capture3(*command)
@@ -90,8 +30,10 @@ module ThemeSnapshots
   def main(argv)
     options = {
       themes_dir: File.expand_path("../../build/artifacts", __dir__),
-      out_dir: File.expand_path("../dist", __dir__),
+      out_dir: File.join(ROOT, "dist"),
       vocabulary: File.expand_path("../../grammars/vocabulary/semalume-vocabulary.json", __dir__),
+      schema: File.join(ROOT, "schema", "theme.schema.json"),
+      allowlist: File.join(ROOT, "validation", "contrast-allowlist.json"),
       semalume_rs: File.expand_path("../../semalume-rs/target/release/semalume-rs", __dir__),
       grammar: File.expand_path("../../build/artifacts/languages/json/json.parg.json", __dir__),
       classification: File.expand_path("../../build/artifacts/languages/json/json.smls.json", __dir__),
@@ -102,34 +44,36 @@ module ThemeSnapshots
       parser.on("--themes-dir DIR") { |value| options[:themes_dir] = value }
       parser.on("--out-dir DIR") { |value| options[:out_dir] = value }
       parser.on("--vocabulary PATH") { |value| options[:vocabulary] = value }
+      parser.on("--schema PATH") { |value| options[:schema] = value }
+      parser.on("--allowlist PATH") { |value| options[:allowlist] = value }
       parser.on("--semalume-rs PATH") { |value| options[:semalume_rs] = value }
       parser.on("--grammar PATH") { |value| options[:grammar] = value }
       parser.on("--classification PATH") { |value| options[:classification] = value }
       parser.on("--sample PATH") { |value| options[:sample] = value }
-      parser.on("--contrast-gate RATIO", Float, "Enforce a minimum WCAG contrast ratio (e.g. 4.5)") do |value|
+      parser.on("--contrast-gate RATIO", Float, "Enforce a minimum WCAG contrast ratio (default: allowlist policy threshold or 4.5)") do |value|
         options[:contrast_gate] = value
       end
     end.parse!(argv)
 
-    vocabulary = JSON.parse(File.read(options[:vocabulary]))
+    vocabulary = ThemeValidation.load_vocabulary(options[:vocabulary])
+    schema = ThemeValidation.load_schema(options[:schema])
+    allowlist = ThemeValidation.load_allowlist(options[:allowlist])
+    threshold = ThemeValidation.threshold_for(options[:contrast_gate], allowlist)
     sample = JSON.parse(File.read(options[:sample])).first["input"]
-    dist = options[:out_dir]
-    FileUtils.mkdir_p(File.join(dist, "css"))
-    FileUtils.mkdir_p(File.join(dist, "ansi"))
-    FileUtils.mkdir_p(File.join(dist, "preview"))
-    FileUtils.mkdir_p(File.join(dist, "print"))
-    FileUtils.mkdir_p(File.join(dist, "validation"))
-    report = { "kind" => "semalume.theme-validation", "schema_version" => "1.0.0",
-               "vocabulary_version" => vocabulary["version"], "themes" => {} }
 
-    contrast_gate = options[:contrast_gate]
-    Dir.glob(File.join(options[:themes_dir], "themes", "*.smlt.json")).sort.each do |path|
+    paths = Dir.glob(File.join(options[:themes_dir], "themes", "*.smlt.json")).sort
+    if paths.empty?
+      warn "theme snapshots: no compiled theme packages found in #{options[:themes_dir]}/themes"
+      return 1
+    end
+
+    dist = options[:out_dir]
+    %w[css ansi preview print validation].each { |dir| FileUtils.mkdir_p(File.join(dist, dir)) }
+    report = ThemeValidation.new_report(vocabulary, contrast_gate: threshold, allowlist: allowlist)
+
+    paths.each do |path|
       id = File.basename(path, ".smlt.json")
       theme = JSON.parse(File.read(path))
-      errors = []
-      errors << checksum_error(theme) if checksum_error(theme)
-      print_media = print_media(theme)
-      errors << "media.print missing (print colors are unvalidated)" unless print_media
       stage = ["--theme", path, "--vocabulary", options[:vocabulary]]
       css = run(options[:semalume_rs], "css", *stage)
       File.write(File.join(dist, "css", "#{id}.css"), css)
@@ -144,7 +88,7 @@ module ThemeSnapshots
         File.write(File.join(dist, "ansi", "#{id}.txt"), ansi)
         html = run(options[:semalume_rs], "render-html", "--grammar", options[:grammar],
                    "--classification", options[:classification], "--theme", path, "--input", file.path)
-        background = preview_background(theme)
+        background = ThemeValidation.preview_background(theme)
         preview = <<~HTML
           <!doctype html>
           <html lang="en"><head><meta charset="utf-8"><title>Semalume theme #{id}</title>
@@ -155,53 +99,33 @@ module ThemeSnapshots
         HTML
         File.write(File.join(dist, "preview", "#{id}.html"), preview)
       end
-      role_contrasts = {}
-      vocabulary["roles"].each do |role_info|
-        role = role_info["name"]
-        style = resolve(theme, vocabulary, role)
-        ratio = contrast(style["foreground"], style["background"])
-        role_contrasts[role] = ratio if ratio
-      end
-      low = role_contrasts.select { |_role, ratio| ratio < 4.5 }
-      if contrast_gate
-        below_gate = role_contrasts.select { |_role, ratio| ratio < contrast_gate }
-        below_gate.each do |role, ratio|
-          errors << format("contrast gate: role %s is %.2f:1 (below %.2f:1)", role, ratio, contrast_gate)
-        end
-      end
-      assets = ["css/#{id}.css", "print/#{id}.css", "ansi/#{id}.txt", "preview/#{id}.html"]
-      missing_assets = assets.reject do |relative|
-        target = File.join(dist, relative)
-        File.file?(target) && !File.empty?(target)
-      end
-      errors.concat(missing_assets.map { |relative| "missing snapshot asset: #{relative}" })
-      report["themes"][id] = {
-        "source_theme_present" => File.file?(path),
-        "assets_present" => missing_assets.empty?,
-        "missing_assets" => missing_assets,
-        "checksum_verified" => !checksum_error(theme) ? true : false,
-        "css_snapshot" => "dist/css/#{id}.css",
-        "ansi_snapshot" => "dist/ansi/#{id}.txt",
-        "html_preview" => "dist/preview/#{id}.html",
-        "html_preview_background" => preview_background(theme),
-        "print_css" => "dist/print/#{id}.css",
-        "print_media" => print_media,
-        "errors" => errors,
-        "contrast_note" => "informational WCAG contrast ratios of resolved roles; upstream Rouge themes " \
-                           "are not WCAG-tuned; this report is not an accessibility certification" \
-                           "#{contrast_gate ? "; gated at #{contrast_gate}:1" : ' (report-only; pass --contrast-gate 4.5 to enforce)'}",
-        "minimum_contrast" => role_contrasts.values.min,
-        "roles_below_4_5" => low.keys.sort,
-      }
-      File.write(File.join(dist, "validation", "#{id}.json"), JSON.pretty_generate(report["themes"][id]) + "\n")
+      result = ThemeValidation.validate_theme(
+        theme: theme, id: id, vocabulary: vocabulary, schema: schema,
+        allowlist: allowlist, contrast_gate: threshold, assets_dir: dist
+      )
+      report["themes"][id] = result["receipt"]
+      File.write(File.join(dist, "validation", "#{id}.json"), JSON.pretty_generate(result["receipt"]) + "\n")
     end
+
+    ThemeValidation.finalize_report(report)
     File.write(File.join(dist, "validation", "summary.json"), JSON.pretty_generate(report) + "\n")
-    failed = report["themes"].select { |_id, entry| !entry["errors"].empty? }
+
+    allowlist_errors = ThemeValidation.allowlist_theme_errors(allowlist, report["themes"].keys)
+    failed = report["themes"].select { |_id, receipt| !receipt["errors"].empty? }
     puts "snapshots for #{report["themes"].size} themes written to #{dist}"
-    unless failed.empty?
-      warn "theme validation: #{failed.size} theme(s) failed: #{failed.keys.join(", ")}"
-      return 1
+    puts "validation: #{failed.size} theme(s) failing, #{report["summary"]["roles_below_4_5"]} roles below 4.5, " \
+         "minimum contrast #{report["summary"]["minimum_contrast"]}"
+    unless allowlist_errors.empty?
+      warn allowlist_errors.join("\n")
     end
+    unless failed.empty?
+      failed.keys.sort.each do |id|
+        failed[id]["errors"].each { |error| warn "#{id}: #{error}" }
+      end
+      warn "theme validation: #{failed.size} theme(s) failed: #{failed.keys.sort.join(', ')}"
+    end
+    return 1 if !failed.empty? || !allowlist_errors.empty?
+
     0
   end
 end
