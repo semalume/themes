@@ -1,0 +1,687 @@
+semalume_theme "asciichem.light" {
+  name "asciichem.light"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+  variant_of "asciichem.light"
+
+  palette {
+    entry "accent" "#baa300"
+    entry "bg" "#ffffff"
+    entry "brandBlue" "#1a8cd8"
+    entry "comment" "#5f6368"
+    entry "entity" "#0f5e93"
+    entry "fg" "#232323"
+    entry "invalid" "#b3261e"
+    entry "keyword" "#806e00"
+    entry "number" "#a14a00"
+    entry "operator" "#232323"
+    entry "punctuation" "#3a3a3a"
+    entry "string" "#0a6b2f"
+  }
+
+  base {
+    foreground "#232323"
+    background "#ffffff"
+  }
+
+  selector "comment" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.block" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.documentation" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.hashbang" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.line" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.preprocessor" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.preprocessor.file" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "comment.special" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.attribute" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.builtin" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.builtin.pseudo" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.class" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.constant" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.decorator" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.entity" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.exception" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.function" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.function.magic" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.label" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.namespace" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.other" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.property" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.tag" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.type" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.class" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.global" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.instance" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "entity.name.variable.magic" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "invalid" {
+    foreground "#b3261e"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "keyword" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.constant" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.control" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.declaration" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.namespace" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.pseudo" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.reserved" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.type" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "keyword.variable" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "literal" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "literal.date" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.deleted" {
+    foreground "#b3261e"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.emphasis" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic true
+    underline false
+  }
+  selector "markup.emphasis.strong" {
+    foreground "#232323"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.error" {
+    foreground "#b3261e"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.heading" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.inserted" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.linenumber" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.link" {
+    foreground "#0f5e93"
+    background "#ffffff"
+    bold false
+    italic false
+    underline true
+  }
+  selector "markup.list" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.output" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.prompt" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "markup.strong" {
+    foreground "#232323"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.subheading" {
+    foreground "#806e00"
+    background "#ffffff"
+    bold true
+    italic false
+    underline false
+  }
+  selector "markup.traceback" {
+    foreground "#5f6368"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.binary" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.float" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.hex" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.integer" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.integer.long" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.octal" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "number.other" {
+    foreground "#a14a00"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "operator" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "operator.word" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "other" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "punctuation" {
+    foreground "#3a3a3a"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "punctuation.delimiter" {
+    foreground "#3a3a3a"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "punctuation.indicator" {
+    foreground "#3a3a3a"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.affix" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.char" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.delimiter" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.documentation" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.escape" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.heredoc" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.interpolation" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.other" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted.backtick" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted.double" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.quoted.single" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.regexp" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "string.symbol" {
+    foreground "#0a6b2f"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "text" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "unparsed" {
+    foreground "#b3261e"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+  selector "whitespace" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+
+  fallback "text" {
+    foreground "#232323"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+
+  media {
+    html {
+      class_prefix "sl-"
+    }
+    print {
+      inherit "html"
+    }
+    ansi {
+      default_mode "truecolor"
+      modes "16" "256" "truecolor"
+    }
+  }
+
+  provenance {
+    attribution "AsciiChem brand palette (asciichem.org light mode) mapped to Semalume vocabulary roles; accent gold darkened to #806e00 to meet WCAG 2.1 AA on white"
+    extracted_at "2026-12-30"
+    extraction "authored for semalume/themes (asciichem brand palette)"
+    license "BSD-2-Clause"
+    upstream "asciichem"
+    upstream_version "1.0.0"
+  }
+}
