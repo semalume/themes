@@ -47,8 +47,12 @@
       "type": "string"
     },
     "variant_of": {
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Variant identifier for paired light/dark/monokai variants; null for base themes."
     },
     "palette": {
       "type": "array",
@@ -236,6 +240,12 @@
           "type": "string"
         },
         "rouge_class": {
+          "type": "string"
+        },
+        "pygments_name": {
+          "type": "string"
+        },
+        "pygments_class": {
           "type": "string"
         },
         "source_file": {

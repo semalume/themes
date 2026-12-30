@@ -4,6 +4,8 @@ semalume_theme "tulip" {
   vocabulary_version "1.0.0"
 
   palette {
+    entry "999999" "#999999"
+    entry "bbbbbb" "#bbbbbb"
     entry "black" "#000000"
     entry "dark_purple" "#231529"
     entry "dune" "#fff0a6"

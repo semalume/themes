@@ -4,16 +4,15 @@ semalume_theme "metanorma" {
   vocabulary_version "1.0.0"
 
   palette {
-    entry "0000ff" "#0000FF"
+    entry "0000ff" "#0000ff"
+    entry "007500" "#007500"
     entry "007575" "#007575"
-    entry "009c00" "#009C00"
     entry "444444" "#444444"
-    entry "808080" "#808080"
-    entry "c34e00" "#C34E00"
-    entry "cc0000" "#CC0000"
-    entry "cc00a3" "#CC00A3"
-    entry "fefeec" "#FEFEEC"
-    entry "ff0000" "#FF0000"
+    entry "767676" "#767676"
+    entry "c34e00" "#c34e00"
+    entry "cc0000" "#cc0000"
+    entry "cc00a3" "#cc00a3"
+    entry "fefeec" "#fefeec"
   }
 
   base {
@@ -21,35 +20,35 @@ semalume_theme "metanorma" {
   }
 
   selector "comment" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "comment.block" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "comment.documentation" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "comment.hashbang" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "comment.line" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "comment.preprocessor" {
-    foreground "#CC00A3"
+    foreground "#cc00a3"
   }
 
   selector "comment.preprocessor.file" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "comment.special" {
-    foreground "#CC00A3"
+    foreground "#cc00a3"
   }
 
   selector "entity.name" {
@@ -61,11 +60,11 @@ semalume_theme "metanorma" {
   }
 
   selector "entity.name.builtin" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "entity.name.builtin.pseudo" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "entity.name.class" {
@@ -113,7 +112,7 @@ semalume_theme "metanorma" {
   }
 
   selector "entity.name.tag" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "entity.name.variable" {
@@ -137,28 +136,28 @@ semalume_theme "metanorma" {
   }
 
   selector "invalid" {
-    foreground "#FEFEEC"
-    background "#CC0000"
+    foreground "#fefeec"
+    background "#cc0000"
   }
 
   selector "keyword" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "keyword.constant" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "keyword.declaration" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "keyword.namespace" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "keyword.pseudo" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "keyword.reserved" {
@@ -166,19 +165,19 @@ semalume_theme "metanorma" {
   }
 
   selector "keyword.type" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "keyword.variable" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "literal" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "literal.date" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "markup" {
@@ -186,7 +185,7 @@ semalume_theme "metanorma" {
   }
 
   selector "markup.deleted" {
-    foreground "#FF0000"
+    foreground "#cc0000"
   }
 
   selector "markup.emphasis" {
@@ -199,30 +198,30 @@ semalume_theme "metanorma" {
   }
 
   selector "markup.error" {
-    foreground "#FF0000"
+    foreground "#cc0000"
     bold true
     italic true
   }
 
   selector "markup.heading" {
-    foreground "#C34E00"
+    foreground "#c34e00"
     bold true
   }
 
   selector "markup.inserted" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "markup.linenumber" {
-    foreground "#808080"
+    foreground "#767676"
   }
 
   selector "markup.output" {
-    foreground "#808080"
+    foreground "#767676"
   }
 
   selector "markup.prompt" {
-    foreground "#C34E00"
+    foreground "#c34e00"
     bold true
   }
 
@@ -231,44 +230,44 @@ semalume_theme "metanorma" {
   }
 
   selector "markup.subheading" {
-    foreground "#C34E00"
+    foreground "#c34e00"
     bold true
   }
 
   selector "markup.traceback" {
-    foreground "#808080"
+    foreground "#767676"
   }
 
   selector "number" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.binary" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.float" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.hex" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.integer" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.integer.long" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.octal" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "number.other" {
-    foreground "#C34E00"
+    foreground "#c34e00"
   }
 
   selector "operator" {
@@ -292,59 +291,59 @@ semalume_theme "metanorma" {
   }
 
   selector "string" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.affix" {
-    foreground "#0000FF"
+    foreground "#0000ff"
   }
 
   selector "string.char" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.delimiter" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.documentation" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.escape" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.heredoc" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.interpolation" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.other" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.quoted.backtick" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.quoted.double" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.quoted.single" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.regexp" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "string.symbol" {
-    foreground "#009C00"
+    foreground "#007500"
   }
 
   selector "text" {

@@ -76,9 +76,18 @@ module ExtractRougeThemes
     out
   end
 
-  def palette_records(palette)
-    palette.map { |name, value| { "name" => name.to_s, "value" => normalize_color(value) } }
-           .sort_by { |entry| entry["name"] }
+  def palette_records(palette, used_colors = [])
+    entries = palette.map { |name, value| { "name" => name.to_s, "value" => normalize_color(value) } }
+    return entries.sort_by { |entry| entry["name"] } if entries.empty?
+
+    known = entries.map { |entry| entry["value"].downcase }
+    used_colors.each do |color|
+      next if known.include?(color.downcase)
+
+      entries << { "name" => color.delete_prefix("#").downcase, "value" => color.downcase }
+      known << color.downcase
+    end
+    entries.sort_by { |entry| entry["name"] }
   end
 
   def base_class_for(klass)
@@ -152,6 +161,13 @@ module ExtractRougeThemes
 
     text_selector = selectors.find { |entry| entry["role"] == "text" }
 
+    used_colors = [base["foreground"], base["background"]]
+    selectors.each do |selector|
+      style = selector["style"]
+      used_colors << style["foreground"] << style["background"]
+    end
+    used_colors = used_colors.compact.select { |color| color.start_with?("#") }.map(&:downcase).uniq.sort
+
     spec = Gem::Specification.find_by_name("rouge")
     gem_dir = spec.full_gem_path
     base_class = base_class_for(theme)
@@ -165,7 +181,7 @@ module ExtractRougeThemes
       "version" => "1.0.0",
       "vocabulary_version" => vocabulary["version"],
       "variant_of" => variant_of(id, registry.keys),
-      "palette" => palette_records(palette),
+      "palette" => palette_records(palette, used_colors),
       "base" => base,
       "selectors" => selectors,
       "fallback" => {

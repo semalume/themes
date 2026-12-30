@@ -1,11 +1,46 @@
 {
+  "source_theme_present": true,
+  "schema_valid": true,
+  "schema_errors": [],
+  "checksum_verified": true,
+  "media_coverage": {
+    "html": {
+      "class_prefix": "sl-"
+    },
+    "print": {
+      "inherit": "html",
+      "page_background": null,
+      "page_foreground": null
+    },
+    "ansi": {
+      "default_mode": "truecolor",
+      "modes": [
+        "16",
+        "256",
+        "truecolor"
+      ]
+    },
+    "variant": null,
+    "base_background": "#272822"
+  },
+  "palette_swatches": 0,
   "assets_present": true,
+  "missing_assets": [],
   "css_snapshot": "dist/css/pygments.monokai.css",
   "ansi_snapshot": "dist/ansi/pygments.monokai.txt",
   "html_preview": "dist/preview/pygments.monokai.html",
+  "html_preview_background": "#272822",
   "print_css": "dist/print/pygments.monokai.css",
+  "print_media": "html",
   "errors": [],
-  "contrast_note": "informational WCAG contrast ratios of resolved roles; upstream Rouge themes are not WCAG-tuned",
+  "contrast_note": "WCAG 2.1 AA contrast ratios of every vocabulary role, resolved with effective foreground/background (transparent backgrounds fall back to the theme base, then #ffffff) in HTML and print media; gated at 4.5:1 with documented exceptions in validation/contrast-allowlist.json. Upstream Rouge/Pygments themes are preserved verbatim and are not WCAG-tuned; this is a contrast check, not a full accessibility certification.",
+  "contrast_gate": 4.5,
+  "contrast_gate_passed": true,
+  "allowlisted_roles": [],
+  "unallowlisted_roles": [],
+  "stale_allowlist_roles": [],
   "minimum_contrast": 4.59,
-  "roles_below_4_5": []
+  "roles_below_4_5": [],
+  "print_minimum_contrast": 4.59,
+  "print_roles_below_4_5": []
 }

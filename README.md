@@ -25,12 +25,17 @@ projections.
   subscript, font family/style/weight/width, named style composition, `extends`).
 - `dist/` — deterministic projection snapshots per compiled theme: `css/`, `ansi/`, `print/`,
   `preview/` (self-contained HTML previews on each theme's own background), and `validation/`
-  (per-theme + summary reports: canonical checksum verification, print-media presence,
-  snapshot asset presence, and informational WCAG contrast ratios). Contrast is report-only
-  by default — upstream Rouge/Pygments themes are not WCAG-tuned, and the report is not an
-  accessibility certification; pass `--contrast-gate 4.5` to enforce a minimum ratio.
+  (per-theme + summary receipts: strict schema and canonical checksum verification, media and
+  light/dark variant coverage, palette swatches, resolved WCAG 2.1 AA contrast in HTML and print
+  media, and snapshot consistency). Contrast is gated at 4.5:1 with documented, justified
+  exceptions in `validation/contrast-allowlist.json`; upstream Rouge/Pygments themes keep their
+  upstream colours verbatim and are not WCAG-tuned, and the receipt is a contrast check rather
+  than a full accessibility certification.
+- `validation/contrast-allowlist.json` — policy and per-theme exception list for the WCAG
+  contrast gate and palette swatches. New violations fail CI; roles that are later fixed fail as
+  stale entries until removed.
 - `tools/` — extractors and ecosystem importers (Rouge, Pygments, TextMate/VS Code, Prism), snapshot
-  builder, flavor validator, and importer tests.
+  builder, CI theme validator, flavor validator, and importer/validation tests.
 
 Compiled theme packages (`kind: "semalume.theme"`) are build outputs written by
 `semalume build --only themes` to `../build/artifacts/themes/<id>.smlt.json`. Derived themes
@@ -82,7 +87,32 @@ ruby themes/tools/validate_flavors.rb
 ```
 
 `build_snapshots.rb` reads compiled theme packages from `../build/artifacts/themes/` and writes
-snapshots to `themes/dist/`. `validate_flavors.rb` proves two derived flavors (underline vs
+snapshots and receipts to `themes/dist/`. It runs the same validation as the CI gate: schema,
+canonical checksum, media/variant/swatch coverage, resolved role contrast in HTML and print media
+(4.5:1 WCAG 2.1 AA by default; `--contrast-gate RATIO` overrides), and snapshot consistency.
+`validate_themes.rb` runs that gate standalone against compiled theme packages and committed
+`dist/` assets without needing `semalume-rs` or compiled language artifacts:
+
+```sh
+cd themes
+ruby tools/validate_themes.rb \
+  --themes-dir ../build/artifacts \
+  --vocabulary ../grammars/vocabulary/semalume-vocabulary.json \
+  --contrast-gate 4.5 --assets-dir dist --out-dir dist/validation
+```
+
+CI compiles every theme source, runs `validate_themes.rb` with the 4.5:1 gate and
+`validation/contrast-allowlist.json`, verifies the committed `dist/validation/` receipts match the
+freshly generated ones, and uploads the receipts as a build artifact.
+
+First-party themes (`metanorma`, and `ogc` which extends it) meet WCAG 2.1 AA with no contrast
+exceptions. Imported Rouge/Pygments themes are preserved verbatim for provenance fidelity and
+carry explicit per-theme exclusions in `validation/contrast-allowlist.json` with the policy plan;
+derived flavors inherit their base theme exceptions. Contrast is evaluated for every vocabulary
+role against the effective page background: a selector background, else the theme base/print page
+background, else white (`transparent` is not a colour).
+
+`validate_flavors.rb` proves two derived flavors (underline vs
 bold+recolor) render differently across HTML+CSS, ANSI, the medium-neutral presentation, LaTeX,
 PDF, and DOCX while sharing the same grammar/semantics packages.
 
