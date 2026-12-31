@@ -9,8 +9,10 @@ projections.
 - `themes/*.slt` — theme DSL sources (`semalume_theme "<id>" { ... }`): 25 base themes extracted
   from Rouge 5.1.0 (13 theme classes plus light/dark variants), 49 themes extracted from
   Pygments 2.20.0 styles (`pygments.<style>.slt`, BSD-2-Clause), derived flavor themes
-  (`example-flavor.slt`, `bold-flavor.slt`) that start with `extends "<base-theme>"`, and the
-  Metanorma/OGC document themes. Each base theme declares palette, selectors mapped to canonical
+  (`example-flavor.slt`, `bold-flavor.slt`) that start with `extends "<base-theme>"`, the
+  Metanorma/OGC document themes, the AsciiChem brand themes, and the first-party accessible
+  variants (`accessible.light.slt`, `accessible.dark.slt`, WCAG AAA with no contrast
+  exceptions). Each base theme declares palette, selectors mapped to canonical
   semantic roles, named styles, fallback style, media hints, and provenance (Rouge MIT +
   Pygments BSD-2-Clause notice as applicable).
 - `themes/mapping/rouge-tokens.tsv` — Rouge token taxonomy → Semalume semantic role mapping.
@@ -24,16 +26,22 @@ projections.
   foreground/background/highlight, bold, italic, underline, overline, strikethrough, superscript,
   subscript, font family/style/weight/width, named style composition, `extends`).
 - `dist/` — deterministic projection snapshots per compiled theme: `css/`, `ansi/`, `print/`,
-  `preview/` (self-contained HTML previews on each theme's own background), and `validation/`
-  (per-theme + summary receipts: strict schema and canonical checksum verification, media and
-  light/dark variant coverage, palette swatches, resolved WCAG 2.1 AA contrast in HTML and print
-  media, and snapshot consistency). Contrast is gated at 4.5:1 with documented, justified
-  exceptions in `validation/contrast-allowlist.json`; upstream Rouge/Pygments themes keep their
-  upstream colours verbatim and are not WCAG-tuned, and the receipt is a contrast check rather
-  than a full accessibility certification.
-- `validation/contrast-allowlist.json` — policy and per-theme exception list for the WCAG
-  contrast gate and palette swatches. New violations fail CI; roles that are later fixed fail as
-  stale entries until removed.
+  `preview/` (self-contained HTML previews on each theme's own background with the embedded
+  accessibility contrast receipt), and `validation/` (per-theme + summary receipts: strict schema
+  and canonical checksum verification, media and light/dark variant coverage, palette swatches,
+  per-role WCAG 2.1 contrast ratios and pass/fail status for every vocabulary role across HTML,
+  print and ANSI projections, AAA target flags, and snapshot consistency). Contrast is gated at
+  4.5:1 with documented, justified exceptions and large-text/UI tiers in
+  `validation/contrast-allowlist.json`; upstream Rouge/Pygments themes keep their upstream colours
+  verbatim and are not WCAG-tuned, and the receipt is a contrast check rather than a full
+  accessibility certification. See `docs/accessibility.md` for receipt fields, thresholds and
+  color-independent role differentiation guidance.
+- `validation/contrast-allowlist.json` — policy (thresholds, AAA target, large-text/UI tier
+  threshold) and per-theme exception/tier lists for the WCAG contrast gate and palette swatches.
+  New violations fail CI; roles that are later fixed fail as stale entries until removed;
+  accessible variants may not use exceptions.
+- `docs/accessibility.md` — receipt contract, WCAG thresholds/tiers, accessible variants and
+  color-independent role differentiation guidance.
 - `tools/` — extractors and ecosystem importers (Rouge, Pygments, TextMate/VS Code, Prism), snapshot
   builder, CI theme validator, flavor validator, and importer/validation tests.
 
@@ -88,10 +96,11 @@ ruby themes/tools/validate_flavors.rb
 
 `build_snapshots.rb` reads compiled theme packages from `../build/artifacts/themes/` and writes
 snapshots and receipts to `themes/dist/`. It runs the same validation as the CI gate: schema,
-canonical checksum, media/variant/swatch coverage, resolved role contrast in HTML and print media
-(4.5:1 WCAG 2.1 AA by default; `--contrast-gate RATIO` overrides), and snapshot consistency.
-`validate_themes.rb` runs that gate standalone against compiled theme packages and committed
-`dist/` assets without needing `semalume-rs` or compiled language artifacts:
+canonical checksum, media/variant/swatch coverage, per-role contrast across HTML, print and ANSI
+projections (4.5:1 WCAG 2.1 AA gate, 3.0:1 large-text/UI tiers, 7.0:1 AAA target by default;
+`--contrast-gate`, `--aaa-target` and `--large-text-ui-threshold` override), and snapshot
+consistency. `validate_themes.rb` runs that gate standalone against compiled theme packages and
+committed `dist/` assets without needing `semalume-rs` or compiled language artifacts:
 
 ```sh
 cd themes
@@ -105,12 +114,17 @@ CI compiles every theme source, runs `validate_themes.rb` with the 4.5:1 gate an
 `validation/contrast-allowlist.json`, verifies the committed `dist/validation/` receipts match the
 freshly generated ones, and uploads the receipts as a build artifact.
 
-First-party themes (`metanorma`, and `ogc` which extends it) meet WCAG 2.1 AA with no contrast
-exceptions. Imported Rouge/Pygments themes are preserved verbatim for provenance fidelity and
-carry explicit per-theme exclusions in `validation/contrast-allowlist.json` with the policy plan;
+First-party themes (`metanorma`, `ogc`, `accessible.light`, `accessible.dark`) meet WCAG 2.1 AA
+with no contrast exceptions; `accessible.light` and `accessible.dark` target WCAG AAA (>=7:1) for
+every role and pair colour with weight/style/decoration differentiation. Imported Rouge/Pygments
+themes are preserved verbatim for provenance fidelity and carry explicit per-theme exclusions or
+documented large-text/UI tiers in `validation/contrast-allowlist.json` with the policy plan;
 derived flavors inherit their base theme exceptions. Contrast is evaluated for every vocabulary
 role against the effective page background: a selector background, else the theme base/print page
-background, else white (`transparent` is not a colour).
+background, else white (`transparent` is not a colour); ANSI projections are measured against the
+nominal terminal palettes used by the ANSI backend and reported as advisory. See
+`docs/accessibility.md` for the full receipt contract and color-independent role differentiation
+guidance.
 
 `validate_flavors.rb` proves two derived flavors (underline vs
 bold+recolor) render differently across HTML+CSS, ANSI, the medium-neutral presentation, LaTeX,

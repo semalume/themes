@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Semalume theme accessible.dark</title>
+<style>.sl-root{color:#f5f7fa;background-color:#101418}
+.sl-comment{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-block{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-documentation{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-hashbang{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-line{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-preprocessor{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-preprocessor-file{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-comment-special{color:#b8c2cc;background-color:#101418;font-style:italic}
+.sl-entity{color:#f5f7fa;background-color:#101418}
+.sl-entity-name{color:#8fe3e0;background-color:#101418}
+.sl-entity-name-attribute{color:#8fe3e0;background-color:#101418}
+.sl-entity-name-builtin{color:#ffc48c;background-color:#101418}
+.sl-entity-name-builtin-pseudo{color:#ffc48c;background-color:#101418}
+.sl-entity-name-class{color:#8fe3e0;background-color:#101418;font-weight:bold}
+.sl-entity-name-constant{color:#ffc48c;background-color:#101418}
+.sl-entity-name-decorator{color:#d7b5ff;background-color:#101418}
+.sl-entity-name-entity{color:#8fe3e0;background-color:#101418}
+.sl-entity-name-exception{color:#ffb4b4;background-color:#101418}
+.sl-entity-name-function{color:#9ecbff;background-color:#101418;font-weight:bold}
+.sl-entity-name-function-magic{color:#9ecbff;background-color:#101418;font-weight:bold}
+.sl-entity-name-label{color:#d7b5ff;background-color:#101418}
+.sl-entity-name-namespace{color:#8fe3e0;background-color:#101418}
+.sl-entity-name-other{color:#8fe3e0;background-color:#101418}
+.sl-entity-name-property{color:#8fe3e0;background-color:#101418}
+.sl-entity-name-tag{color:#d7b5ff;background-color:#101418}
+.sl-entity-name-type{color:#8fe3e0;background-color:#101418;font-weight:bold}
+.sl-entity-name-variable{color:#a8d4ff;background-color:#101418}
+.sl-entity-name-variable-class{color:#a8d4ff;background-color:#101418}
+.sl-entity-name-variable-global{color:#a8d4ff;background-color:#101418;font-weight:bold}
+.sl-entity-name-variable-instance{color:#a8d4ff;background-color:#101418}
+.sl-entity-name-variable-magic{color:#a8d4ff;background-color:#101418;font-style:italic}
+.sl-invalid{color:#ffffff;background-color:#b00020;font-weight:bold;text-decoration:underline}
+.sl-keyword{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-keyword-constant{color:#ffc48c;background-color:#101418;font-weight:bold}
+.sl-keyword-control{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-keyword-declaration{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-keyword-namespace{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-keyword-pseudo{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-keyword-reserved{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-keyword-type{color:#8fe3e0;background-color:#101418;font-weight:bold}
+.sl-keyword-variable{color:#ffb4b4;background-color:#101418;font-weight:bold}
+.sl-literal{color:#f5f7fa;background-color:#101418}
+.sl-literal-date{color:#ffc48c;background-color:#101418}
+.sl-markup{color:#f5f7fa;background-color:#101418}
+.sl-markup-deleted{color:#ffb4b4;background-color:#4a0f17;text-decoration:line-through}
+.sl-markup-emphasis{color:#f5f7fa;background-color:#101418;font-style:italic}
+.sl-markup-emphasis-strong{color:#f5f7fa;background-color:#101418;font-weight:bold;font-style:italic}
+.sl-markup-error{color:#ffffff;background-color:#b00020;font-weight:bold;text-decoration:underline}
+.sl-markup-heading{color:#9ecbff;background-color:#101418;font-weight:bold;text-decoration:underline}
+.sl-markup-inserted{color:#9be6b0;background-color:#0d3b22;text-decoration:underline}
+.sl-markup-linenumber{color:#b8c2cc;background-color:#101418}
+.sl-markup-link{color:#9ecbff;background-color:#101418;text-decoration:underline}
+.sl-markup-list{color:#f5f7fa;background-color:#101418}
+.sl-markup-output{color:#b8c2cc;background-color:#101418}
+.sl-markup-prompt{color:#b8c2cc;background-color:#101418}
+.sl-markup-strong{color:#f5f7fa;background-color:#101418;font-weight:bold}
+.sl-markup-subheading{color:#9ecbff;background-color:#101418;font-weight:bold}
+.sl-markup-traceback{color:#ffb4b4;background-color:#101418}
+.sl-number{color:#ffc48c;background-color:#101418}
+.sl-number-binary{color:#ffc48c;background-color:#101418}
+.sl-number-float{color:#ffc48c;background-color:#101418}
+.sl-number-hex{color:#ffc48c;background-color:#101418}
+.sl-number-integer{color:#ffc48c;background-color:#101418}
+.sl-number-integer-long{color:#ffc48c;background-color:#101418}
+.sl-number-octal{color:#ffc48c;background-color:#101418}
+.sl-number-other{color:#ffc48c;background-color:#101418}
+.sl-operator{color:#ffd0a6;background-color:#101418}
+.sl-operator-word{color:#ffd0a6;background-color:#101418}
+.sl-other{color:#f5f7fa;background-color:#101418}
+.sl-punctuation{color:#cbd2d9;background-color:#101418}
+.sl-punctuation-delimiter{color:#cbd2d9;background-color:#101418}
+.sl-punctuation-indicator{color:#cbd2d9;background-color:#101418}
+.sl-string{color:#9be6b0;background-color:#101418}
+.sl-string-affix{color:#9be6b0;background-color:#101418}
+.sl-string-char{color:#9be6b0;background-color:#101418}
+.sl-string-delimiter{color:#9be6b0;background-color:#101418}
+.sl-string-documentation{color:#9be6b0;background-color:#101418}
+.sl-string-escape{color:#9be6b0;background-color:#101418}
+.sl-string-heredoc{color:#9be6b0;background-color:#101418}
+.sl-string-interpolation{color:#9be6b0;background-color:#101418}
+.sl-string-other{color:#9be6b0;background-color:#101418}
+.sl-string-quoted{color:#9be6b0;background-color:#101418}
+.sl-string-quoted-backtick{color:#9be6b0;background-color:#101418}
+.sl-string-quoted-double{color:#9be6b0;background-color:#101418}
+.sl-string-quoted-single{color:#9be6b0;background-color:#101418}
+.sl-string-regexp{color:#9be6b0;background-color:#101418}
+.sl-string-symbol{color:#9be6b0;background-color:#101418}
+.sl-text{color:#f5f7fa;background-color:#101418}
+.sl-unparsed{color:#f5f7fa;background-color:#101418}
+.sl-whitespace{color:#f5f7fa;background-color:#101418}
+</style></head>
+<body style="margin:0;padding:16px;background:#101418">
+<pre class="highlight sl-root" style="margin:0;font-family:monospace"><span class="sl-punctuation">{</span><span class="sl-entity-name-label">&quot;a&quot;</span><span class="sl-punctuation">:</span><span class="sl-whitespace"> </span><span class="sl-punctuation">[</span><span class="sl-number-integer">1</span><span class="sl-punctuation">,</span><span class="sl-whitespace"> </span><span class="sl-keyword-constant">true</span><span class="sl-punctuation">,</span><span class="sl-whitespace"> </span><span class="sl-keyword-constant">null</span><span class="sl-punctuation">]</span><span class="sl-punctuation">,</span><span class="sl-whitespace"> </span><span class="sl-entity-name-label">&quot;b&quot;</span><span class="sl-punctuation">:</span><span class="sl-whitespace"> </span><span class="sl-string-quoted-double">&quot;</span><span class="sl-string-quoted-double">x</span><span class="sl-string-escape">\n</span><span class="sl-string-quoted-double">&quot;</span><span class="sl-punctuation">}</span></pre>
+<section id="accessibility" class="theme-accessibility" data-contrast-gate="4.5" data-minimum-contrast="7.33" data-aaa-target="7.0" data-contrast-gate-passed="true" data-aaa-passed="true">
+<h2>Accessibility contrast</h2>
+<p>WCAG 2.1 contrast ratio of every semantic role against its effective background. Gate 4.5:1 (normal text, HTML and print) passed; AAA target 7.0:1 met; minimum gated contrast 7.33:1; allowlisted roles 0; large-text/UI threshold 3.0:1. ANSI contrasts are measured against the nominal terminal palettes and are advisory. Machine-readable receipt: <code>validation/accessible.dark.json</code>.</p>
+<table>
+<thead><tr><th>projection</th><th>scope</th><th>minimum</th><th>roles passed</th><th>status</th></tr></thead>
+<tbody>
+<tr><td>html</td><td>gated</td><td>7.33</td><td>90/90</td><td>pass</td></tr>
+<tr><td>print</td><td>gated</td><td>7.33</td><td>90/90</td><td>pass</td></tr>
+<tr><td>ansi.16</td><td>advisory</td><td>6.02</td><td>90/90</td><td>pass</td></tr>
+<tr><td>ansi.256</td><td>advisory</td><td>7.44</td><td>90/90</td><td>pass</td></tr>
+<tr><td>ansi.truecolor</td><td>advisory</td><td>7.33</td><td>90/90</td><td>pass</td></tr>
+</tbody>
+</table>
+<details><summary>Per-role contrast ratios and pass/fail status (90 roles)</summary>
+<table>
+<thead><tr><th>role</th><th>ratio by projection</th><th>minimum gated</th><th>status</th></tr></thead>
+<tbody>
+<tr><td>comment</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.block</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.documentation</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.hashbang</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.line</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.preprocessor</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.preprocessor.file</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>comment.special</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>entity</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.attribute</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.builtin</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.builtin.pseudo</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.class</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.constant</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.decorator</td><td>html=10.52; print=10.52; ansi.16=11.54; ansi.256=10.23; ansi.truecolor=10.52</td><td>10.52</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.entity</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.exception</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.function</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.function.magic</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.label</td><td>html=10.52; print=10.52; ansi.16=11.54; ansi.256=10.23; ansi.truecolor=10.52</td><td>10.52</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.namespace</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.other</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.property</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.tag</td><td>html=10.52; print=10.52; ansi.16=11.54; ansi.256=10.23; ansi.truecolor=10.52</td><td>10.52</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.type</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.variable</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.variable.class</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.variable.global</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.variable.instance</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>entity.name.variable.magic</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>invalid</td><td>html=7.33; print=7.33; ansi.16=10.95; ansi.256=7.44; ansi.truecolor=7.33</td><td>7.33</td><td>pass (AAA)</td></tr>
+<tr><td>keyword</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.constant</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.control</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.declaration</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.namespace</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.pseudo</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.reserved</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.type</td><td>html=12.54; print=12.54; ansi.16=11.54; ansi.256=11.36; ansi.truecolor=12.54</td><td>12.54</td><td>pass (AAA)</td></tr>
+<tr><td>keyword.variable</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>literal</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>literal.date</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>markup</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.deleted</td><td>html=9.07; print=9.07; ansi.16=6.02; ansi.256=8.07; ansi.truecolor=9.07</td><td>9.07</td><td>pass (AAA)</td></tr>
+<tr><td>markup.emphasis</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.emphasis.strong</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.error</td><td>html=7.33; print=7.33; ansi.16=10.95; ansi.256=7.44; ansi.truecolor=7.33</td><td>7.33</td><td>pass (AAA)</td></tr>
+<tr><td>markup.heading</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>markup.inserted</td><td>html=8.61; print=8.61; ansi.16=11.54; ansi.256=8.91; ansi.truecolor=8.61</td><td>8.61</td><td>pass (AAA)</td></tr>
+<tr><td>markup.linenumber</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.link</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>markup.list</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.output</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.prompt</td><td>html=10.24; print=10.24; ansi.16=11.54; ansi.256=10.3; ansi.truecolor=10.24</td><td>10.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.strong</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>markup.subheading</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=12.48; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>markup.traceback</td><td>html=10.96; print=10.96; ansi.16=11.54; ansi.256=10.71; ansi.truecolor=10.96</td><td>10.96</td><td>pass (AAA)</td></tr>
+<tr><td>number</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.binary</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.float</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.hex</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.integer</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.integer.long</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.octal</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>number.other</td><td>html=11.91; print=11.91; ansi.16=11.54; ansi.256=13.67; ansi.truecolor=11.91</td><td>11.91</td><td>pass (AAA)</td></tr>
+<tr><td>operator</td><td>html=13.06; print=13.06; ansi.16=11.54; ansi.256=13.91; ansi.truecolor=13.06</td><td>13.06</td><td>pass (AAA)</td></tr>
+<tr><td>operator.word</td><td>html=13.06; print=13.06; ansi.16=11.54; ansi.256=13.91; ansi.truecolor=13.06</td><td>13.06</td><td>pass (AAA)</td></tr>
+<tr><td>other</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>punctuation</td><td>html=12.12; print=12.12; ansi.16=11.54; ansi.256=12.15; ansi.truecolor=12.12</td><td>12.12</td><td>pass (AAA)</td></tr>
+<tr><td>punctuation.delimiter</td><td>html=12.12; print=12.12; ansi.16=11.54; ansi.256=12.15; ansi.truecolor=12.12</td><td>12.12</td><td>pass (AAA)</td></tr>
+<tr><td>punctuation.indicator</td><td>html=12.12; print=12.12; ansi.16=11.54; ansi.256=12.15; ansi.truecolor=12.12</td><td>12.12</td><td>pass (AAA)</td></tr>
+<tr><td>string</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.affix</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.char</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.delimiter</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.documentation</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.escape</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.heredoc</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.interpolation</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.other</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.quoted</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.quoted.backtick</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.quoted.double</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.quoted.single</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.regexp</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>string.symbol</td><td>html=12.63; print=12.63; ansi.16=11.54; ansi.256=11.03; ansi.truecolor=12.63</td><td>12.63</td><td>pass (AAA)</td></tr>
+<tr><td>text</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>unparsed</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+<tr><td>whitespace</td><td>html=17.24; print=17.24; ansi.16=21.0; ansi.256=18.73; ansi.truecolor=17.24</td><td>17.24</td><td>pass (AAA)</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+</body></html>

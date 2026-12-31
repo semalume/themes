@@ -94,8 +94,11 @@ module TestThemeValidation
     File.write(File.join(dir, "print", "#{id}.css"), "@page { margin: 1in; }\n#{css}")
     File.write(File.join(dir, "ansi", "#{id}.txt"), "\e[31mtest\e[0m\n")
     background = ThemeValidation.preview_background(theme)
+    html_min = ThemeValidation.role_contrasts(theme, VOCABULARY, medium: :html).values.map { |entry| entry["ratio"] }.min
     File.write(File.join(dir, "preview", "#{id}.html"),
-               "<!doctype html><html><body style=\"margin:0;padding:16px;background:#{background}\"></body></html>\n")
+               "<!doctype html><html><body style=\"margin:0;padding:16px;background:#{background}\">" \
+               "<section id=\"accessibility\" data-contrast-gate=\"4.5\" " \
+               "data-minimum-contrast=\"#{ThemeValidation.format_ratio(html_min)}\"></section></body></html>\n")
     css
   end
 
@@ -127,6 +130,122 @@ module TestThemeValidation
     check(failures, "valid receipt schema valid", result.dig("receipt", "schema_valid") == true)
     check(failures, "valid receipt checksum verified", result.dig("receipt", "checksum_verified") == true)
     check(failures, "valid receipt minimum contrast 4.54", result.dig("receipt", "minimum_contrast") == 4.54)
+    receipt_roles = result.dig("receipt", "roles") || {}
+    check(failures, "receipt covers every vocabulary role",
+          receipt_roles.keys.sort == VOCABULARY.roles.sort)
+    comment_role = receipt_roles["comment"] || {}
+    check(failures, "role receipt records html ratio",
+          comment_role.dig("media", "html", "ratio") == 4.54)
+    check(failures, "role receipt records print ratio",
+          comment_role.dig("media", "print", "ratio") == 4.54)
+    check(failures, "role receipt records ansii truecolor ratio",
+          comment_role.dig("media", "ansi.truecolor", "ratio") == 4.54)
+    check(failures, "role receipt records ansii 256 ratio",
+          comment_role.dig("media", "ansi.256", "ratio").is_a?(Numeric))
+    check(failures, "role receipt records ansii 16 ratio",
+          comment_role.dig("media", "ansi.16", "ratio").is_a?(Numeric))
+    check(failures, "role receipt pass/fail status",
+          comment_role["passed"] == true && comment_role["aa_passed"] == true && comment_role["aaa"] == false)
+    check(failures, "role receipt level is AA",
+          comment_role["level"] == "AA")
+    check(failures, "ansi 16 quantization lowers contrast below gate without failing gated projections",
+          receipt_roles.dig("comment", "media", "ansi.16", "passed") == false &&
+          result.dig("receipt", "projections", "ansi.16", "gate_applied") == false &&
+          result.dig("receipt", "projections", "ansi.16", "passed") == false &&
+          result.dig("receipt", "projections", "html", "passed") == true &&
+          result["errors"].empty?)
+    check(failures, "ansi quantization matches semalume-rs palettes",
+          ThemeValidation.quantize_color("#767676", "16") == "#808080" &&
+          ThemeValidation.quantize_color("#ffffff", "256") == "#ffffff" &&
+          ThemeValidation.quantize_color("#123456", "truecolor") == "#123456")
+    check(failures, "receipt json roundtrips",
+          JSON.parse(ThemeValidation.receipt_json(result["receipt"])) == result["receipt"])
+    check(failures, "receipt json keeps compact role lines",
+          ThemeValidation.receipt_json(result["receipt"]).lines.any? { |line| line.start_with?('    "comment": {') })
+
+    aaa_theme = build_theme do |t|
+      t["selectors"] = [
+        { "role" => "comment", "modifiers" => [],
+          "style" => { "foreground" => "#000000", "background" => "#ffffff" } },
+        { "role" => "string", "modifiers" => [],
+          "style" => { "foreground" => "#000000", "background" => "#ffffff" } },
+        { "role" => "invalid", "modifiers" => [],
+          "style" => { "foreground" => "#ffffff", "background" => "#000000" } },
+      ]
+      t["fallback"]["style"] = { "foreground" => "#000000", "background" => "#ffffff" }
+    end
+    aaa_result = validate(aaa_theme)
+    check(failures, "high-contrast theme flagged as AAA",
+          aaa_result.dig("receipt", "contrast_aaa_passed") == true &&
+          aaa_result.dig("receipt", "roles_meeting_aaa_count") == VOCABULARY.roles.size &&
+          aaa_result.dig("receipt", "roles", "comment", "aaa") == true &&
+          aaa_result.dig("receipt", "roles", "comment", "level") == "AAA")
+    check(failures, "baseline theme not flagged as AAA",
+          result.dig("receipt", "contrast_aaa_passed") == false &&
+          result.dig("receipt", "roles_meeting_aaa_count") < VOCABULARY.roles.size)
+
+    tiered_theme = build_theme do |t|
+      t["selectors"] = [
+        { "role" => "comment", "modifiers" => [],
+          "style" => { "foreground" => "#7a7a7a", "background" => "#ffffff" } },
+        { "role" => "comment.line", "modifiers" => [],
+          "style" => { "foreground" => "#7a7a7a", "background" => "#ffffff" } },
+        { "role" => "string", "modifiers" => [],
+          "style" => { "foreground" => "#000000", "background" => "#ffffff" } },
+        { "role" => "invalid", "modifiers" => [],
+          "style" => { "foreground" => "#ffffff", "background" => "#cc0000" } },
+      ]
+      t["palette"] << { "name" => "tiered", "value" => "#7a7a7a" }
+    end
+    tiered_low_result = validate(tiered_theme)
+    check(failures, "low contrast theme fails without tier",
+          tiered_low_result["errors"].any? { |e| e.start_with?("contrast gate: role comment ") })
+    tiered_allowlist = {
+      "policy" => { "threshold" => 4.5, "large_text_ui_threshold" => 3.0 },
+      "exceptions" => { "test.theme" => { "large_text_roles" => %w[comment comment.line] } },
+    }
+    tiered_result = validate(tiered_theme, allowlist: tiered_allowlist)
+    check(failures, "large-text tier allows >=3:1 role below AA (#{tiered_result['errors'].inspect})",
+          tiered_result["errors"].empty? &&
+          tiered_result.dig("receipt", "tiered_roles") == %w[comment comment.line] &&
+          tiered_result.dig("receipt", "roles", "comment", "level") == "AA-large-text-ui" &&
+          tiered_result.dig("receipt", "roles", "comment", "allowlisted") == true &&
+          tiered_result.dig("receipt", "roles", "comment", "passed") == true)
+    too_low_theme = build_theme do |t|
+      t["selectors"][0]["style"]["foreground"] = "#b0b0b0"
+      t["selectors"][1]["style"]["foreground"] = "#b0b0b0"
+      t["palette"] << { "name" => "too-low", "value" => "#b0b0b0" }
+    end
+    too_low_result = validate(too_low_theme, allowlist: tiered_allowlist)
+    check(failures, "tiered role below 3:1 fails large-text/UI gate",
+          too_low_result["errors"].any? { |e| e.start_with?("large-text/UI contrast gate: role comment ") })
+    stale_tier = {
+      "policy" => { "threshold" => 4.5 },
+      "exceptions" => { "test.theme" => { "large_text_roles" => %w[string] } },
+    }
+    stale_tier_result = validate(tiered_theme, allowlist: stale_tier)
+    check(failures, "stale large-text tier entry fails",
+          stale_tier_result["errors"].any? { |e| e.include?("stale contrast allowlist entry: role string") })
+    unknown_tier = {
+      "policy" => { "threshold" => 4.5 },
+      "exceptions" => { "test.theme" => { "ui_roles" => %w[missing.role] } },
+    }
+    unknown_tier_result = validate(tiered_theme, allowlist: unknown_tier)
+    check(failures, "unknown UI tier role fails",
+          unknown_tier_result["errors"].any? { |e| e.include?("unknown role missing.role") })
+
+    accessible_allowlist = {
+      "policy" => { "threshold" => 4.5 },
+      "exceptions" => { "accessible.test" => { "roles" => %w[comment comment.line] } },
+    }
+    accessible_low = build_theme do |t|
+      t["selectors"][0]["style"]["foreground"] = "#999999"
+      t["selectors"][1]["style"]["foreground"] = "#999999"
+      t["palette"] << { "name" => "low", "value" => "#999999" }
+    end
+    accessible_result = validate(accessible_low, id: "accessible.test", allowlist: accessible_allowlist)
+    check(failures, "accessible variant cannot use contrast allowlist exceptions",
+          accessible_result["errors"].any? { |e| e.include?("accessible variant accessible.test must not use contrast allowlist exceptions") })
 
     missing_field = build_theme { |t| t.delete("palette") }
     check(failures, "missing required field fails schema",
@@ -283,6 +402,16 @@ module TestThemeValidation
             bad_preview["errors"].any? { |e| e.include?("preview background does not match") })
       File.write(preview_path, original_preview)
 
+      File.write(preview_path, original_preview.sub('id="accessibility"', 'id="removed"'))
+      no_a11y_preview = validate(theme, assets_dir: dir)
+      check(failures, "preview missing contrast section detected",
+            no_a11y_preview["errors"].any? { |e| e.include?("preview missing accessibility contrast section") })
+      File.write(preview_path, original_preview.sub('data-minimum-contrast="4.54"', 'data-minimum-contrast="1.0"'))
+      stale_a11y_preview = validate(theme, assets_dir: dir)
+      check(failures, "preview contrast minimum mismatch detected",
+            stale_a11y_preview["errors"].any? { |e| e.include?("preview contrast minimum must match 4.54") })
+      File.write(preview_path, original_preview)
+
       print_path = File.join(dir, "print", "test.theme.css")
       original_print = File.read(print_path)
       File.write(print_path, "#{original_print}\n")
@@ -307,12 +436,38 @@ module TestThemeValidation
     check(failures, "report summary gate passed", report.dig("summary", "contrast_gate_passed") == true)
     check(failures, "report threshold from allowlist", report["contrast_gate"] == 4.5)
     check(failures, "report exception count", report["contrast_exceptions"] == 2)
+    check(failures, "report summary counts roles and AAA",
+          report.dig("summary", "roles_total") == VOCABULARY.roles.size &&
+          report.dig("summary", "roles_meeting_aaa").is_a?(Integer) &&
+          report.dig("summary", "projection_minimum_contrast", "html") == 4.54 &&
+          report.dig("summary", "variants", "neutral") == 1)
+    summary_receipt = ThemeValidation.receipt_summary(ok)
+    check(failures, "receipt summary omits per-role table",
+          !summary_receipt.key?("roles") && summary_receipt["roles_total"] == VOCABULARY.roles.size)
 
     policy_compare = ThemeValidation.load_allowlist(File.join(ROOT, "validation", "contrast-allowlist.json"))
     check(failures, "repository allowlist policy threshold is 4.5",
           policy_compare.dig("policy", "threshold") == 4.5)
+    check(failures, "repository allowlist policy AAA target is 7.0",
+          policy_compare.dig("policy", "aaa_threshold") == 7.0)
+    check(failures, "repository allowlist policy large-text/UI threshold is 3.0",
+          policy_compare.dig("policy", "large_text_ui_threshold") == 3.0)
     check(failures, "repository allowlist has exceptions",
           !policy_compare["exceptions"].empty?)
+    %w[accessible.light accessible.dark].each do |id|
+      check(failures, "accessible variant #{id} is not contrast-allowlisted",
+            !policy_compare["exceptions"].key?(id))
+    end
+    %w[accessible.light accessible.dark].each do |id|
+      path = File.join(ROOT, "themes", "#{id}.slt")
+      check(failures, "accessible variant source #{id}.slt exists", File.file?(path))
+      next unless File.file?(path)
+
+      source = File.read(path)
+      check(failures, "accessible variant #{id} declares non-color differentiation",
+            source.include?("italic true") && source.include?("bold true") &&
+            source.include?("underline true") && source.include?("strikethrough true"))
+    end
 
     if failures.empty?
       puts "theme validation tests ok"

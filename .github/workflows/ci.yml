@@ -86,6 +86,23 @@ jobs:
             ruby -rjson -e 's = JSON.parse(File.read(ARGV[0]))["summary"]; s.sort.each { |k, v| puts "- #{k}: #{v}" }' "$WORK/validation/summary.json"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Verify accessible variants meet AAA without exceptions
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/themes-ci"
+          ruby -rjson -e '
+            themes = JSON.parse(File.read(ARGV[0]))["themes"]
+            required = %w[accessible.light accessible.dark]
+            required.each do |id|
+              receipt = themes.fetch(id) { abort "#{id}: missing validation receipt" }
+              abort "#{id}: accessible variants must not use contrast allowlist exceptions" unless Array(receipt["allowlisted_roles"]).empty?
+              abort "#{id}: accessible variants must meet the WCAG AAA target" unless receipt["contrast_aaa_passed"]
+              abort "#{id}: validation errors present" unless Array(receipt["errors"]).empty?
+              abort "#{id}: must cover every vocabulary role" unless receipt["roles_total"].to_i.positive? && receipt["roles_passed"] == receipt["roles_total"]
+            end
+            puts "accessible variants meet WCAG AAA with no exceptions: #{required.join(", ")}"
+          ' "$WORK/validation/summary.json"
+
       - name: Upload validation receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
