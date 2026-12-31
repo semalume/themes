@@ -122,6 +122,7 @@ jobs:
 
       - name: Verify versioned bridge mapping manifest
         env:
+          RUBYLIB: ${{ runner.temp }}/themes-ci/semalume-ruby/lib
           SEMALUME_GRAMMARS: ${{ runner.temp }}/themes-ci/grammars
         run: |
           set -euo pipefail
