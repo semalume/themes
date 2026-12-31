@@ -1,0 +1,1093 @@
+{
+  "kind": "semalume.theme-bridge-mapping",
+  "schema_version": "1.0.0",
+  "mapping_version": "1.0.0",
+  "updated_at": "2026-12-31",
+  "vocabulary_version": "1.0.0",
+  "tables": {
+    "textmate-scopes": {
+      "source": "mapping/ecosystem/textmate-scopes.tsv",
+      "sha256": "sha256:18319d027f4701d0949e363f6ab938d8854ab99550639f403e78d9be440a2432",
+      "direction": "bidirectional",
+      "scope_to_role": {
+        "comment": {
+          "role": "comment"
+        },
+        "comment.block": {
+          "role": "comment.block"
+        },
+        "comment.block.documentation": {
+          "role": "comment.documentation"
+        },
+        "comment.documentation": {
+          "role": "comment.documentation"
+        },
+        "comment.line": {
+          "role": "comment.line"
+        },
+        "comment.line.documentation": {
+          "role": "comment.documentation"
+        },
+        "comment.shebang": {
+          "role": "comment.hashbang"
+        },
+        "constant": {
+          "role": "keyword.constant"
+        },
+        "constant.character": {
+          "role": "string.char"
+        },
+        "constant.character.escape": {
+          "role": "string.escape"
+        },
+        "constant.language": {
+          "role": "keyword.constant"
+        },
+        "constant.numeric": {
+          "role": "number"
+        },
+        "constant.numeric.binary": {
+          "role": "number.binary"
+        },
+        "constant.numeric.float": {
+          "role": "number.float"
+        },
+        "constant.numeric.hex": {
+          "role": "number.hex"
+        },
+        "constant.numeric.integer": {
+          "role": "number.integer"
+        },
+        "constant.numeric.octal": {
+          "role": "number.octal"
+        },
+        "constant.other": {
+          "role": "keyword.constant"
+        },
+        "entity.name": {
+          "role": "entity.name"
+        },
+        "entity.name.class": {
+          "role": "entity.name.class"
+        },
+        "entity.name.constant": {
+          "role": "entity.name.constant"
+        },
+        "entity.name.function": {
+          "role": "entity.name.function"
+        },
+        "entity.name.function.magic": {
+          "role": "entity.name.function.magic"
+        },
+        "entity.name.label": {
+          "role": "entity.name.label"
+        },
+        "entity.name.namespace": {
+          "role": "entity.name.namespace"
+        },
+        "entity.name.section": {
+          "role": "markup.heading"
+        },
+        "entity.name.tag": {
+          "role": "entity.name.tag"
+        },
+        "entity.name.type": {
+          "role": "entity.name.type"
+        },
+        "entity.other.attribute-name": {
+          "role": "entity.name.attribute"
+        },
+        "entity.other.inherited-class": {
+          "role": "entity.name.class"
+        },
+        "invalid": {
+          "role": "invalid"
+        },
+        "invalid.deprecated": {
+          "role": "comment.preprocessor"
+        },
+        "invalid.illegal": {
+          "role": "invalid"
+        },
+        "keyword": {
+          "role": "keyword"
+        },
+        "keyword.control": {
+          "role": "keyword.control"
+        },
+        "keyword.operator": {
+          "role": "operator"
+        },
+        "keyword.operator.arithmetic": {
+          "role": "operator"
+        },
+        "keyword.operator.assignment": {
+          "role": "operator"
+        },
+        "keyword.operator.comparison": {
+          "role": "operator"
+        },
+        "keyword.operator.logical": {
+          "role": "operator"
+        },
+        "keyword.other.keyword": {
+          "role": "keyword"
+        },
+        "keyword.other.special-method": {
+          "role": "keyword"
+        },
+        "markup.bold": {
+          "role": "markup.emphasis.strong"
+        },
+        "markup.changed": {
+          "role": "markup.output"
+        },
+        "markup.deleted": {
+          "role": "markup.deleted"
+        },
+        "markup.error": {
+          "role": "markup.error"
+        },
+        "markup.heading": {
+          "role": "markup.heading"
+        },
+        "markup.inline.raw": {
+          "role": "string.other"
+        },
+        "markup.inserted": {
+          "role": "markup.inserted"
+        },
+        "markup.italic": {
+          "role": "markup.emphasis"
+        },
+        "markup.list": {
+          "role": "markup.list"
+        },
+        "markup.quote": {
+          "role": "markup.subheading"
+        },
+        "markup.raw.string": {
+          "role": "string.other"
+        },
+        "markup.subheading": {
+          "role": "markup.subheading"
+        },
+        "markup.underline.link": {
+          "role": "markup.link"
+        },
+        "punctuation": {
+          "role": "punctuation"
+        },
+        "punctuation.accessor": {
+          "role": "punctuation.delimiter"
+        },
+        "punctuation.definition": {
+          "role": "punctuation"
+        },
+        "punctuation.definition.comment": {
+          "role": "punctuation.delimiter"
+        },
+        "punctuation.definition.string": {
+          "role": "string.delimiter"
+        },
+        "punctuation.definition.tag": {
+          "role": "punctuation.delimiter"
+        },
+        "punctuation.separator": {
+          "role": "punctuation.delimiter"
+        },
+        "punctuation.terminator": {
+          "role": "punctuation.delimiter"
+        },
+        "storage": {
+          "role": "keyword.declaration"
+        },
+        "storage.modifier": {
+          "role": "keyword.declaration"
+        },
+        "storage.type": {
+          "role": "keyword.type"
+        },
+        "string": {
+          "role": "string"
+        },
+        "string.escape": {
+          "role": "string.escape"
+        },
+        "string.interpolated": {
+          "role": "string.interpolation"
+        },
+        "string.other": {
+          "role": "string.other"
+        },
+        "string.quoted": {
+          "role": "string.quoted"
+        },
+        "string.quoted.docstring": {
+          "role": "string.documentation"
+        },
+        "string.quoted.double": {
+          "role": "string.quoted.double"
+        },
+        "string.quoted.other": {
+          "role": "string.quoted"
+        },
+        "string.quoted.single": {
+          "role": "string.quoted.single"
+        },
+        "string.quoted.triple": {
+          "role": "string.documentation"
+        },
+        "string.regexp": {
+          "role": "string.regexp"
+        },
+        "string.unquoted": {
+          "role": "string"
+        },
+        "support.class": {
+          "role": "entity.name.builtin"
+        },
+        "support.constant": {
+          "role": "keyword.constant"
+        },
+        "support.function": {
+          "role": "entity.name.builtin"
+        },
+        "support.type": {
+          "role": "entity.name.type"
+        },
+        "support.variable": {
+          "role": "entity.name.variable"
+        },
+        "variable": {
+          "role": "entity.name.variable"
+        },
+        "variable.function": {
+          "role": "entity.name.function"
+        },
+        "variable.language": {
+          "role": "entity.name.variable.magic"
+        },
+        "variable.other": {
+          "role": "entity.name.variable"
+        },
+        "variable.other.constant": {
+          "role": "entity.name.constant"
+        },
+        "variable.parameter": {
+          "role": "entity.name.variable"
+        }
+      },
+      "role_to_scopes": [
+        {
+          "role": "comment",
+          "modifiers": [],
+          "scopes": [
+            "comment"
+          ],
+          "canonical": "comment"
+        },
+        {
+          "role": "comment.block",
+          "modifiers": [],
+          "scopes": [
+            "comment.block"
+          ],
+          "canonical": "comment.block"
+        },
+        {
+          "role": "comment.documentation",
+          "modifiers": [],
+          "scopes": [
+            "comment.block.documentation",
+            "comment.line.documentation",
+            "comment.documentation"
+          ],
+          "canonical": "comment.documentation"
+        },
+        {
+          "role": "comment.hashbang",
+          "modifiers": [],
+          "scopes": [
+            "comment.shebang"
+          ],
+          "canonical": "comment.shebang"
+        },
+        {
+          "role": "comment.line",
+          "modifiers": [],
+          "scopes": [
+            "comment.line"
+          ],
+          "canonical": "comment.line"
+        },
+        {
+          "role": "comment.preprocessor",
+          "modifiers": [],
+          "scopes": [
+            "invalid.deprecated"
+          ],
+          "canonical": "invalid.deprecated"
+        },
+        {
+          "role": "entity.name",
+          "modifiers": [],
+          "scopes": [
+            "entity.name"
+          ],
+          "canonical": "entity.name"
+        },
+        {
+          "role": "entity.name.attribute",
+          "modifiers": [],
+          "scopes": [
+            "entity.other.attribute-name"
+          ],
+          "canonical": "entity.other.attribute-name"
+        },
+        {
+          "role": "entity.name.builtin",
+          "modifiers": [],
+          "scopes": [
+            "support.function",
+            "support.class"
+          ],
+          "canonical": "support.class"
+        },
+        {
+          "role": "entity.name.class",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.class",
+            "entity.other.inherited-class"
+          ],
+          "canonical": "entity.name.class"
+        },
+        {
+          "role": "entity.name.constant",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.constant",
+            "variable.other.constant"
+          ],
+          "canonical": "entity.name.constant"
+        },
+        {
+          "role": "entity.name.function",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.function",
+            "variable.function"
+          ],
+          "canonical": "entity.name.function"
+        },
+        {
+          "role": "entity.name.function.magic",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.function.magic"
+          ],
+          "canonical": "entity.name.function.magic"
+        },
+        {
+          "role": "entity.name.label",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.label"
+          ],
+          "canonical": "entity.name.label"
+        },
+        {
+          "role": "entity.name.namespace",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.namespace"
+          ],
+          "canonical": "entity.name.namespace"
+        },
+        {
+          "role": "entity.name.tag",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.tag"
+          ],
+          "canonical": "entity.name.tag"
+        },
+        {
+          "role": "entity.name.type",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.type",
+            "support.type"
+          ],
+          "canonical": "entity.name.type"
+        },
+        {
+          "role": "entity.name.variable",
+          "modifiers": [],
+          "scopes": [
+            "variable",
+            "variable.parameter",
+            "variable.other",
+            "support.variable"
+          ],
+          "canonical": "variable"
+        },
+        {
+          "role": "entity.name.variable.magic",
+          "modifiers": [],
+          "scopes": [
+            "variable.language"
+          ],
+          "canonical": "variable.language"
+        },
+        {
+          "role": "invalid",
+          "modifiers": [],
+          "scopes": [
+            "invalid",
+            "invalid.illegal"
+          ],
+          "canonical": "invalid"
+        },
+        {
+          "role": "keyword",
+          "modifiers": [],
+          "scopes": [
+            "keyword",
+            "keyword.other.keyword",
+            "keyword.other.special-method"
+          ],
+          "canonical": "keyword"
+        },
+        {
+          "role": "keyword.constant",
+          "modifiers": [],
+          "scopes": [
+            "constant",
+            "constant.language",
+            "constant.other",
+            "support.constant"
+          ],
+          "canonical": "constant"
+        },
+        {
+          "role": "keyword.control",
+          "modifiers": [],
+          "scopes": [
+            "keyword.control"
+          ],
+          "canonical": "keyword.control"
+        },
+        {
+          "role": "keyword.declaration",
+          "modifiers": [],
+          "scopes": [
+            "storage",
+            "storage.modifier"
+          ],
+          "canonical": "storage"
+        },
+        {
+          "role": "keyword.type",
+          "modifiers": [],
+          "scopes": [
+            "storage.type"
+          ],
+          "canonical": "storage.type"
+        },
+        {
+          "role": "markup.deleted",
+          "modifiers": [],
+          "scopes": [
+            "markup.deleted"
+          ],
+          "canonical": "markup.deleted"
+        },
+        {
+          "role": "markup.emphasis",
+          "modifiers": [],
+          "scopes": [
+            "markup.italic"
+          ],
+          "canonical": "markup.italic"
+        },
+        {
+          "role": "markup.emphasis.strong",
+          "modifiers": [],
+          "scopes": [
+            "markup.bold"
+          ],
+          "canonical": "markup.bold"
+        },
+        {
+          "role": "markup.error",
+          "modifiers": [],
+          "scopes": [
+            "markup.error"
+          ],
+          "canonical": "markup.error"
+        },
+        {
+          "role": "markup.heading",
+          "modifiers": [],
+          "scopes": [
+            "entity.name.section",
+            "markup.heading"
+          ],
+          "canonical": "markup.heading"
+        },
+        {
+          "role": "markup.inserted",
+          "modifiers": [],
+          "scopes": [
+            "markup.inserted"
+          ],
+          "canonical": "markup.inserted"
+        },
+        {
+          "role": "markup.link",
+          "modifiers": [],
+          "scopes": [
+            "markup.underline.link"
+          ],
+          "canonical": "markup.underline.link"
+        },
+        {
+          "role": "markup.list",
+          "modifiers": [],
+          "scopes": [
+            "markup.list"
+          ],
+          "canonical": "markup.list"
+        },
+        {
+          "role": "markup.output",
+          "modifiers": [],
+          "scopes": [
+            "markup.changed"
+          ],
+          "canonical": "markup.changed"
+        },
+        {
+          "role": "markup.subheading",
+          "modifiers": [],
+          "scopes": [
+            "markup.subheading",
+            "markup.quote"
+          ],
+          "canonical": "markup.subheading"
+        },
+        {
+          "role": "number",
+          "modifiers": [],
+          "scopes": [
+            "constant.numeric"
+          ],
+          "canonical": "constant.numeric"
+        },
+        {
+          "role": "number.binary",
+          "modifiers": [],
+          "scopes": [
+            "constant.numeric.binary"
+          ],
+          "canonical": "constant.numeric.binary"
+        },
+        {
+          "role": "number.float",
+          "modifiers": [],
+          "scopes": [
+            "constant.numeric.float"
+          ],
+          "canonical": "constant.numeric.float"
+        },
+        {
+          "role": "number.hex",
+          "modifiers": [],
+          "scopes": [
+            "constant.numeric.hex"
+          ],
+          "canonical": "constant.numeric.hex"
+        },
+        {
+          "role": "number.integer",
+          "modifiers": [],
+          "scopes": [
+            "constant.numeric.integer"
+          ],
+          "canonical": "constant.numeric.integer"
+        },
+        {
+          "role": "number.octal",
+          "modifiers": [],
+          "scopes": [
+            "constant.numeric.octal"
+          ],
+          "canonical": "constant.numeric.octal"
+        },
+        {
+          "role": "operator",
+          "modifiers": [],
+          "scopes": [
+            "keyword.operator",
+            "keyword.operator.assignment",
+            "keyword.operator.arithmetic",
+            "keyword.operator.logical",
+            "keyword.operator.comparison"
+          ],
+          "canonical": "keyword.operator"
+        },
+        {
+          "role": "punctuation",
+          "modifiers": [],
+          "scopes": [
+            "punctuation",
+            "punctuation.definition"
+          ],
+          "canonical": "punctuation"
+        },
+        {
+          "role": "punctuation.delimiter",
+          "modifiers": [],
+          "scopes": [
+            "punctuation.definition.tag",
+            "punctuation.definition.comment",
+            "punctuation.separator",
+            "punctuation.terminator",
+            "punctuation.accessor"
+          ],
+          "canonical": "punctuation.accessor"
+        },
+        {
+          "role": "string",
+          "modifiers": [],
+          "scopes": [
+            "string",
+            "string.unquoted"
+          ],
+          "canonical": "string"
+        },
+        {
+          "role": "string.char",
+          "modifiers": [],
+          "scopes": [
+            "constant.character"
+          ],
+          "canonical": "constant.character"
+        },
+        {
+          "role": "string.delimiter",
+          "modifiers": [],
+          "scopes": [
+            "punctuation.definition.string"
+          ],
+          "canonical": "punctuation.definition.string"
+        },
+        {
+          "role": "string.documentation",
+          "modifiers": [],
+          "scopes": [
+            "string.quoted.triple",
+            "string.quoted.docstring"
+          ],
+          "canonical": "string.quoted.triple"
+        },
+        {
+          "role": "string.escape",
+          "modifiers": [],
+          "scopes": [
+            "constant.character.escape",
+            "string.escape"
+          ],
+          "canonical": "string.escape"
+        },
+        {
+          "role": "string.interpolation",
+          "modifiers": [],
+          "scopes": [
+            "string.interpolated"
+          ],
+          "canonical": "string.interpolated"
+        },
+        {
+          "role": "string.other",
+          "modifiers": [],
+          "scopes": [
+            "string.other",
+            "markup.inline.raw",
+            "markup.raw.string"
+          ],
+          "canonical": "string.other"
+        },
+        {
+          "role": "string.quoted",
+          "modifiers": [],
+          "scopes": [
+            "string.quoted",
+            "string.quoted.other"
+          ],
+          "canonical": "string.quoted"
+        },
+        {
+          "role": "string.quoted.double",
+          "modifiers": [],
+          "scopes": [
+            "string.quoted.double"
+          ],
+          "canonical": "string.quoted.double"
+        },
+        {
+          "role": "string.quoted.single",
+          "modifiers": [],
+          "scopes": [
+            "string.quoted.single"
+          ],
+          "canonical": "string.quoted.single"
+        },
+        {
+          "role": "string.regexp",
+          "modifiers": [],
+          "scopes": [
+            "string.regexp"
+          ],
+          "canonical": "string.regexp"
+        }
+      ]
+    },
+    "prism-tokens": {
+      "source": "mapping/ecosystem/prism-tokens.tsv",
+      "sha256": "sha256:2ac304f8754c88e590e3463689e38ed728b9104017f2cf208e59a77cfa4a9edd",
+      "direction": "token-to-role",
+      "token_to_role": {
+        "atrule": {
+          "role": "keyword"
+        },
+        "attr-name": {
+          "role": "entity.name.attribute"
+        },
+        "attr-value": {
+          "role": "string.quoted"
+        },
+        "boolean": {
+          "role": "keyword.constant"
+        },
+        "builtin": {
+          "role": "entity.name.builtin"
+        },
+        "cdata": {
+          "role": "comment.block"
+        },
+        "char": {
+          "role": "string.char"
+        },
+        "class-name": {
+          "role": "entity.name.class"
+        },
+        "comment": {
+          "role": "comment"
+        },
+        "constant": {
+          "role": "entity.name.constant"
+        },
+        "deleted": {
+          "role": "markup.deleted"
+        },
+        "doctype": {
+          "role": "comment.preprocessor"
+        },
+        "entity": {
+          "role": "entity.name.entity"
+        },
+        "function": {
+          "role": "entity.name.function"
+        },
+        "function-variable": {
+          "role": "entity.name.function"
+        },
+        "important": {
+          "role": "keyword.constant"
+        },
+        "inserted": {
+          "role": "markup.inserted"
+        },
+        "keyword": {
+          "role": "keyword"
+        },
+        "maybe-class-name": {
+          "role": "entity.name.class"
+        },
+        "namespace": {
+          "role": "entity.name.namespace"
+        },
+        "number": {
+          "role": "number"
+        },
+        "operator": {
+          "role": "operator"
+        },
+        "parameter": {
+          "role": "entity.name.variable"
+        },
+        "prolog": {
+          "role": "comment.preprocessor"
+        },
+        "property": {
+          "role": "entity.name.property"
+        },
+        "property-access": {
+          "role": "entity.name.property"
+        },
+        "punctuation": {
+          "role": "punctuation"
+        },
+        "regex": {
+          "role": "string.regexp"
+        },
+        "selector": {
+          "role": "entity.name.other"
+        },
+        "string": {
+          "role": "string"
+        },
+        "symbol": {
+          "role": "string.symbol"
+        },
+        "tag": {
+          "role": "entity.name.tag"
+        },
+        "url": {
+          "role": "markup.link"
+        },
+        "variable": {
+          "role": "entity.name.variable"
+        }
+      },
+      "role_to_tokens": [
+        {
+          "role": "comment",
+          "modifiers": [],
+          "tokens": [
+            "comment"
+          ],
+          "canonical": "comment"
+        },
+        {
+          "role": "comment.block",
+          "modifiers": [],
+          "tokens": [
+            "cdata"
+          ],
+          "canonical": "cdata"
+        },
+        {
+          "role": "comment.preprocessor",
+          "modifiers": [],
+          "tokens": [
+            "prolog",
+            "doctype"
+          ],
+          "canonical": "prolog"
+        },
+        {
+          "role": "entity.name.attribute",
+          "modifiers": [],
+          "tokens": [
+            "attr-name"
+          ],
+          "canonical": "attr-name"
+        },
+        {
+          "role": "entity.name.builtin",
+          "modifiers": [],
+          "tokens": [
+            "builtin"
+          ],
+          "canonical": "builtin"
+        },
+        {
+          "role": "entity.name.class",
+          "modifiers": [],
+          "tokens": [
+            "class-name",
+            "maybe-class-name"
+          ],
+          "canonical": "class-name"
+        },
+        {
+          "role": "entity.name.constant",
+          "modifiers": [],
+          "tokens": [
+            "constant"
+          ],
+          "canonical": "constant"
+        },
+        {
+          "role": "entity.name.entity",
+          "modifiers": [],
+          "tokens": [
+            "entity"
+          ],
+          "canonical": "entity"
+        },
+        {
+          "role": "entity.name.function",
+          "modifiers": [],
+          "tokens": [
+            "function",
+            "function-variable"
+          ],
+          "canonical": "function"
+        },
+        {
+          "role": "entity.name.namespace",
+          "modifiers": [],
+          "tokens": [
+            "namespace"
+          ],
+          "canonical": "namespace"
+        },
+        {
+          "role": "entity.name.other",
+          "modifiers": [],
+          "tokens": [
+            "selector"
+          ],
+          "canonical": "selector"
+        },
+        {
+          "role": "entity.name.property",
+          "modifiers": [],
+          "tokens": [
+            "property",
+            "property-access"
+          ],
+          "canonical": "property"
+        },
+        {
+          "role": "entity.name.tag",
+          "modifiers": [],
+          "tokens": [
+            "tag"
+          ],
+          "canonical": "tag"
+        },
+        {
+          "role": "entity.name.variable",
+          "modifiers": [],
+          "tokens": [
+            "variable",
+            "parameter"
+          ],
+          "canonical": "variable"
+        },
+        {
+          "role": "keyword",
+          "modifiers": [],
+          "tokens": [
+            "atrule",
+            "keyword"
+          ],
+          "canonical": "keyword"
+        },
+        {
+          "role": "keyword.constant",
+          "modifiers": [],
+          "tokens": [
+            "boolean",
+            "important"
+          ],
+          "canonical": "boolean"
+        },
+        {
+          "role": "markup.deleted",
+          "modifiers": [],
+          "tokens": [
+            "deleted"
+          ],
+          "canonical": "deleted"
+        },
+        {
+          "role": "markup.inserted",
+          "modifiers": [],
+          "tokens": [
+            "inserted"
+          ],
+          "canonical": "inserted"
+        },
+        {
+          "role": "markup.link",
+          "modifiers": [],
+          "tokens": [
+            "url"
+          ],
+          "canonical": "url"
+        },
+        {
+          "role": "number",
+          "modifiers": [],
+          "tokens": [
+            "number"
+          ],
+          "canonical": "number"
+        },
+        {
+          "role": "operator",
+          "modifiers": [],
+          "tokens": [
+            "operator"
+          ],
+          "canonical": "operator"
+        },
+        {
+          "role": "punctuation",
+          "modifiers": [],
+          "tokens": [
+            "punctuation"
+          ],
+          "canonical": "punctuation"
+        },
+        {
+          "role": "string",
+          "modifiers": [],
+          "tokens": [
+            "string"
+          ],
+          "canonical": "string"
+        },
+        {
+          "role": "string.char",
+          "modifiers": [],
+          "tokens": [
+            "char"
+          ],
+          "canonical": "char"
+        },
+        {
+          "role": "string.quoted",
+          "modifiers": [],
+          "tokens": [
+            "attr-value"
+          ],
+          "canonical": "attr-value"
+        },
+        {
+          "role": "string.regexp",
+          "modifiers": [],
+          "tokens": [
+            "regex"
+          ],
+          "canonical": "regex"
+        },
+        {
+          "role": "string.symbol",
+          "modifiers": [],
+          "tokens": [
+            "symbol"
+          ],
+          "canonical": "symbol"
+        }
+      ]
+    }
+  }
+}

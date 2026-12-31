@@ -307,7 +307,8 @@ module ImportPrism
       id: id,
       source: File.basename(options[:input]),
       selectors: envelope["selectors"].length,
-      losses: losses
+      losses: losses,
+      mapping: ThemeImport.mapping_metadata(options[:mapping])
     )
     ThemeImport.publish_report(report, tool: "import_prism", path: options[:report])
     puts "imported #{options[:input]} -> #{path} (#{envelope['selectors'].length} selectors)"

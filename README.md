@@ -17,11 +17,17 @@ projections.
   Pygments BSD-2-Clause notice as applicable).
 - `themes/mapping/rouge-tokens.tsv` — Rouge token taxonomy → Semalume semantic role mapping.
 - `themes/mapping/pygments-tokens.tsv` — Pygments token taxonomy → Semalume semantic role mapping.
-  The TextMate-scope and Prism-token mapping tables are not duplicated here: both importers read
-  the single source of truth in `grammars/mapping/ecosystem/{textmate-scopes,prism-tokens}.tsv`
-  (override with `--mapping` or `SEMALUME_GRAMMARS`).
+  The TextMate-scope and Prism-token mapping tables are not duplicated here: the importers and the
+  theme bridge read the single source of truth in
+  `grammars/mapping/ecosystem/{textmate-scopes,prism-tokens}.tsv` (override with `--mapping` or
+  `SEMALUME_GRAMMARS`).
+- `mapping/bridge.json` — versioned bidirectional role <-> scope/token mapping manifest
+  (`mapping_version`, source `sha256` checksums, `scope_to_role` + derived `role_to_scopes` with
+  canonical export scopes, and the Prism token equivalents), generated and drift-checked by
+  `tools/build_bridge_mapping.rb`. See `docs/textmate-bridge.md`.
 - `fixtures/` — importer fixture themes (`textmate/example.tmTheme`, `vscode/example.json` +
-  `example-include.json`, `prism/example.css`).
+  `example-include.json`, `prism/example.css`) and bridge roundtrip fixtures
+  (`bridge/roundtrip-vscode.json`, `bridge/roundtrip.tmTheme`) covering all mapped roles.
 - `schema/` — JSON schemas for compiled theme packages (full text style property set:
   foreground/background/highlight, bold, italic, underline, overline, strikethrough, superscript,
   subscript, font family/style/weight/width, named style composition, `extends`).
@@ -40,10 +46,16 @@ projections.
   threshold) and per-theme exception/tier lists for the WCAG contrast gate and palette swatches.
   New violations fail CI; roles that are later fixed fail as stale entries until removed;
   accessible variants may not use exceptions.
+- `validation/bridge-conformance.json` — committed mapping receipt and roundtrip conformance
+  receipt for the TextMate/VS Code theme bridge (mapping version/checksums, coverage counts,
+  fixture roundtrip results, exported artifact checksums, fidelity limits).
 - `docs/accessibility.md` — receipt contract, WCAG thresholds/tiers, accessible variants and
   color-independent role differentiation guidance.
-- `tools/` — extractors and ecosystem importers (Rouge, Pygments, TextMate/VS Code, Prism), snapshot
-  builder, CI theme validator, flavor validator, and importer/validation tests.
+- `docs/textmate-bridge.md` — import/export commands, versioned mapping table, fidelity limits,
+  roundtrip conformance and receipt contract.
+- `tools/` — extractors and ecosystem importers/exporters (Rouge, Pygments, TextMate/VS Code,
+  Prism), versioned mapping manifest builder, snapshot builder, CI theme validator, flavor
+  validator, and importer/bridge/validation tests.
 
 Compiled theme packages (`kind: "semalume.theme"`) are build outputs written by
 `semalume build --only themes` to `../build/artifacts/themes/<id>.smlt.json`. Derived themes
@@ -174,5 +186,40 @@ coverage; HTML/CSS render smoke when a `semalume-rs` binary and build artifacts 
 
 ```sh
 ruby tools/test_theme_importers.rb \
+  --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
+```
+
+## Bidirectional TextMate / VS Code theme bridge
+
+The bridge maps in both directions through the versioned role <-> scope table in
+`mapping/bridge.json` (see `docs/textmate-bridge.md` for the full contract and fidelity limits):
+
+```sh
+# Rebuild / verify the versioned mapping manifest against the grammars TSV sources
+ruby tools/build_bridge_mapping.rb --grammars ../grammars
+ruby tools/build_bridge_mapping.rb --grammars ../grammars --check
+
+# Export a compiled theme (.smlt.json) or theme source (.slt) to VS Code JSON,
+# TextMate .tmTheme and CSS variables (all formats; --format vscode|textmate|css)
+ruby tools/export_theme.rb --input mytheme.slt --out-dir dist/export \
+  --vocabulary ../grammars/vocabulary/semalume-vocabulary.json \
+  --report dist/export/mytheme.export-report.json
+```
+
+`export_theme.rb` writes `<id>.vscode.json` (`tokenColors` + editor colours), `<id>.tmTheme`
+(XML plist) and `<id>.variables.css` (CSS custom properties + `.sl-<role>` classes), retaining
+theme checksum, provenance and mapping metadata in each artifact and in a
+`semalume.theme-export-report` manifest. Unmapped roles, modifier selectors, unsupported style
+properties (`font_family`, `font_width`, `overline`, `superscript`, `subscript`, `highlight`) and
+approximations (`font_weight`, `font_style: oblique`) are reported explicitly; the CSS variables
+export preserves every resolved property and modifier selector.
+
+Import reports also carry the versioned `mapping` receipt. The mapping manifest and roundtrip
+conformance tests (real VS Code/TextMate fixtures covering all 55 mapped roles, re-import
+comparison, artifact validity and determinism) run in CI and compare the committed
+`validation/bridge-conformance.json` receipt:
+
+```sh
+ruby tools/test_theme_bridge.rb \
   --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
 ```

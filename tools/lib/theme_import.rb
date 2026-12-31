@@ -5,6 +5,7 @@
 # canonical semalume.theme envelope assembly, and DSL emission through
 # Semalume::ModelDSL.theme_to_dsl with a compile round-trip check.
 
+require "digest"
 require "json"
 require "fileutils"
 
@@ -63,13 +64,15 @@ module ThemeImport
   end
 
   def build_style(record, base)
-    {
+    style = {
       "foreground" => record[:foreground] ? normalize_color(record[:foreground]) : base["foreground"],
       "background" => record[:background] ? normalize_color(record[:background]) : base["background"],
       "bold" => record[:bold] ? true : false,
       "italic" => record[:italic] ? true : false,
       "underline" => record[:underline] ? true : false,
     }
+    style["strikethrough"] = true if record[:strikethrough]
+    style
   end
 
   def build_palette(base_style, selectors)
@@ -115,8 +118,8 @@ module ThemeImport
     end.join(", ")
   end
 
-  def build_report(id:, source:, selectors:, losses:)
-    {
+  def build_report(id:, source:, selectors:, losses:, mapping: nil)
+    report = {
       "kind" => "semalume.theme-import-report",
       "schema_version" => "1.0.0",
       "theme_id" => id,
@@ -124,6 +127,33 @@ module ThemeImport
       "selectors" => selectors,
       "lossy" => lossy?(losses),
       "losses" => losses,
+    }
+    report["mapping"] = mapping if mapping
+    report
+  end
+
+  # Versioned mapping metadata recorded in import reports: the manifest
+  # (mapping/bridge.json) supplies the mapping version and expected content
+  # checksum for shared grammars tables; overrides get a computed digest.
+  def bridge_manifest_path
+    File.join(File.expand_path("../..", __dir__), "mapping", "bridge.json")
+  end
+
+  def mapping_metadata(path)
+    absolute = File.expand_path(path)
+    digest = "sha256:#{Digest::SHA256.file(absolute).hexdigest}"
+    manifest = File.file?(bridge_manifest_path) ? JSON.parse(File.read(bridge_manifest_path)) : {}
+    tables = manifest["tables"].is_a?(Hash) ? manifest["tables"] : {}
+    name, entry = tables.find do |_table_name, table|
+      table["source"].is_a?(String) && File.expand_path(table["source"], grammars_root) == absolute
+    end
+    {
+      "table" => name || "custom",
+      "version" => entry ? manifest["mapping_version"] : "custom",
+      "source" => entry ? entry["source"] : File.basename(absolute),
+      "sha256" => digest,
+      "manifest_sha256" => entry ? entry["sha256"] : nil,
+      "manifest_match" => entry ? entry["sha256"] == digest : true,
     }
   end
 
