@@ -1,0 +1,218 @@
+semalume_theme "accessible.light" {
+  name "Semalume Accessible Light"
+  version "1.0.0"
+  vocabulary_version "1.0.0"
+  variant_of "accessible.light"
+
+  palette {
+    entry "comment" "#4a4a4a"
+    entry "deletedBg" "#fbe0e0"
+    entry "fg" "#1a1a1a"
+    entry "function" "#003d8f"
+    entry "insertedBg" "#d9f2e3"
+    entry "insertedFg" "#0a4d24"
+    entry "invalidBg" "#a40000"
+    entry "invalidFg" "#ffffff"
+    entry "keyword" "#7a0000"
+    entry "number" "#7a3e00"
+    entry "operator" "#5a2a00"
+    entry "punctuation" "#3d3d3d"
+    entry "string" "#0a5c2a"
+    entry "tag" "#5a1a8a"
+    entry "type" "#005a5a"
+    entry "variable" "#004a80"
+  }
+
+  base {
+    foreground "#1a1a1a"
+    background "#ffffff"
+  }
+
+  selector "text" {
+    foreground "#1a1a1a"
+  }
+  selector "comment" {
+    foreground "#4a4a4a"
+    italic true
+  }
+  selector "entity" {
+    foreground "#1a1a1a"
+  }
+  selector "entity.name" {
+    foreground "#005a5a"
+  }
+  selector "entity.name.attribute" {
+    foreground "#005a5a"
+  }
+  selector "entity.name.builtin" {
+    foreground "#7a3e00"
+  }
+  selector "entity.name.builtin.pseudo" {
+    foreground "#7a3e00"
+  }
+  selector "entity.name.class" {
+    foreground "#005a5a"
+    bold true
+  }
+  selector "entity.name.constant" {
+    foreground "#7a3e00"
+  }
+  selector "entity.name.decorator" {
+    foreground "#5a1a8a"
+  }
+  selector "entity.name.exception" {
+    foreground "#7a0000"
+  }
+  selector "entity.name.function" {
+    foreground "#003d8f"
+    bold true
+  }
+  selector "entity.name.label" {
+    foreground "#5a1a8a"
+  }
+  selector "entity.name.namespace" {
+    foreground "#005a5a"
+  }
+  selector "entity.name.tag" {
+    foreground "#5a1a8a"
+  }
+  selector "entity.name.type" {
+    foreground "#005a5a"
+    bold true
+  }
+  selector "entity.name.variable" {
+    foreground "#004a80"
+  }
+  selector "entity.name.variable.global" {
+    foreground "#004a80"
+    bold true
+  }
+  selector "entity.name.variable.magic" {
+    foreground "#004a80"
+    italic true
+  }
+  selector "invalid" {
+    foreground "#ffffff"
+    background "#a40000"
+    bold true
+    underline true
+  }
+  selector "keyword" {
+    foreground "#7a0000"
+    bold true
+  }
+  selector "keyword.constant" {
+    foreground "#7a3e00"
+    bold true
+  }
+  selector "keyword.type" {
+    foreground "#005a5a"
+    bold true
+  }
+  selector "literal" {
+    foreground "#1a1a1a"
+  }
+  selector "literal.date" {
+    foreground "#7a3e00"
+  }
+  selector "markup" {
+    foreground "#1a1a1a"
+  }
+  selector "markup.deleted" {
+    foreground "#7a0000"
+    background "#fbe0e0"
+    strikethrough true
+  }
+  selector "markup.emphasis" {
+    foreground "#1a1a1a"
+    italic true
+  }
+  selector "markup.emphasis.strong" {
+    foreground "#1a1a1a"
+    bold true
+  }
+  selector "markup.error" {
+    foreground "#ffffff"
+    background "#a40000"
+    bold true
+    underline true
+  }
+  selector "markup.heading" {
+    foreground "#003d8f"
+    bold true
+    underline true
+  }
+  selector "markup.inserted" {
+    foreground "#0a4d24"
+    background "#d9f2e3"
+    underline true
+  }
+  selector "markup.linenumber" {
+    foreground "#4a4a4a"
+  }
+  selector "markup.link" {
+    foreground "#003d8f"
+    underline true
+  }
+  selector "markup.list" {
+    foreground "#1a1a1a"
+  }
+  selector "markup.output" {
+    foreground "#4a4a4a"
+  }
+  selector "markup.prompt" {
+    foreground "#4a4a4a"
+  }
+  selector "markup.strong" {
+    foreground "#1a1a1a"
+    bold true
+  }
+  selector "markup.subheading" {
+    foreground "#003d8f"
+    bold true
+  }
+  selector "markup.traceback" {
+    foreground "#7a0000"
+  }
+  selector "number" {
+    foreground "#7a3e00"
+  }
+  selector "operator" {
+    foreground "#5a2a00"
+  }
+  selector "punctuation" {
+    foreground "#3d3d3d"
+  }
+  selector "string" {
+    foreground "#0a5c2a"
+  }
+  fallback "text" {
+    foreground "#1a1a1a"
+    background "#ffffff"
+    bold false
+    italic false
+    underline false
+  }
+
+  media {
+    html {
+      class_prefix "sl-"
+    }
+    print {
+      inherit "html"
+    }
+    ansi {
+      default_mode "truecolor"
+      modes "16" "256" "truecolor"
+    }
+  }
+
+  provenance {
+    attribution "First-party Semalume accessible theme: WCAG 2.1 AAA (>=7:1) contrast for every semantic role with color-independent role differentiation (italic comments, bold keywords/functions/types, bold+underline headings, underline links/insertions, strikethrough deletions, bold+underline invalid)."
+    extracted_at "2026-12-31"
+    extraction "authored for semalume/themes (accessible theme variant)"
+    license "BSD-2-Clause"
+    upstream "semalume"
+    upstream_version "1.0.0"
+  }
+}

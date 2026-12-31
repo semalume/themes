@@ -39,6 +39,8 @@ module ThemeSnapshots
       classification: File.expand_path("../../build/artifacts/languages/json/json.smls.json", __dir__),
       sample: File.expand_path("../../grammars/languages/json/corpus/cases.json", __dir__),
       contrast_gate: nil,
+      aaa_target: nil,
+      large_text_ui_threshold: nil,
     }
     OptionParser.new do |parser|
       parser.on("--themes-dir DIR") { |value| options[:themes_dir] = value }
@@ -53,12 +55,21 @@ module ThemeSnapshots
       parser.on("--contrast-gate RATIO", Float, "Enforce a minimum WCAG contrast ratio (default: allowlist policy threshold or 4.5)") do |value|
         options[:contrast_gate] = value
       end
+      parser.on("--aaa-target RATIO", Float, "WCAG AAA contrast target flagged per role/theme (default: allowlist policy or 7.0)") do |value|
+        options[:aaa_target] = value
+      end
+      parser.on("--large-text-ui-threshold RATIO", Float,
+                "Threshold for documented large-text/UI tiers (default: allowlist policy or 3.0)") do |value|
+        options[:large_text_ui_threshold] = value
+      end
     end.parse!(argv)
 
     vocabulary = ThemeValidation.load_vocabulary(options[:vocabulary])
     schema = ThemeValidation.load_schema(options[:schema])
     allowlist = ThemeValidation.load_allowlist(options[:allowlist])
     threshold = ThemeValidation.threshold_for(options[:contrast_gate], allowlist)
+    aaa_target = ThemeValidation.aaa_target_for(options[:aaa_target], allowlist)
+    large_threshold = ThemeValidation.large_text_ui_threshold_for(options[:large_text_ui_threshold], allowlist)
     sample = JSON.parse(File.read(options[:sample])).first["input"]
 
     paths = Dir.glob(File.join(options[:themes_dir], "themes", "*.smlt.json")).sort
@@ -69,7 +80,10 @@ module ThemeSnapshots
 
     dist = options[:out_dir]
     %w[css ansi preview print validation].each { |dir| FileUtils.mkdir_p(File.join(dist, dir)) }
-    report = ThemeValidation.new_report(vocabulary, contrast_gate: threshold, allowlist: allowlist)
+    report = ThemeValidation.new_report(
+      vocabulary, contrast_gate: threshold, allowlist: allowlist,
+      aaa_target: aaa_target, large_text_ui_threshold: large_threshold
+    )
 
     paths.each do |path|
       id = File.basename(path, ".smlt.json")
@@ -78,6 +92,11 @@ module ThemeSnapshots
       css = run(options[:semalume_rs], "css", *stage)
       File.write(File.join(dist, "css", "#{id}.css"), css)
       File.write(File.join(dist, "print", "#{id}.css"), "@page { margin: 1in; }\n#{css}")
+      preliminary = ThemeValidation.validate_theme(
+        theme: theme, id: id, vocabulary: vocabulary, schema: schema, allowlist: allowlist,
+        contrast_gate: threshold, aaa_target: aaa_target, large_text_ui_threshold: large_threshold
+      )
+      accessibility = ThemeValidation.accessibility_section_html(preliminary["receipt"])
       Tempfile.create(["theme-sample", ".txt"]) do |file|
         file.binmode
         file.write(sample)
@@ -95,16 +114,18 @@ module ThemeSnapshots
           <style>#{css}</style></head>
           <body style="margin:0;padding:16px;background:#{background}">
           <pre class="highlight sl-root" style="margin:0;font-family:monospace">#{html}</pre>
+          #{accessibility}
           </body></html>
         HTML
         File.write(File.join(dist, "preview", "#{id}.html"), preview)
       end
       result = ThemeValidation.validate_theme(
-        theme: theme, id: id, vocabulary: vocabulary, schema: schema,
-        allowlist: allowlist, contrast_gate: threshold, assets_dir: dist
+        theme: theme, id: id, vocabulary: vocabulary, schema: schema, allowlist: allowlist,
+        contrast_gate: threshold, aaa_target: aaa_target, large_text_ui_threshold: large_threshold,
+        assets_dir: dist
       )
-      report["themes"][id] = result["receipt"]
-      File.write(File.join(dist, "validation", "#{id}.json"), JSON.pretty_generate(result["receipt"]) + "\n")
+      report["themes"][id] = ThemeValidation.receipt_summary(result["receipt"])
+      File.write(File.join(dist, "validation", "#{id}.json"), ThemeValidation.receipt_json(result["receipt"]))
     end
 
     ThemeValidation.finalize_report(report)
@@ -113,8 +134,8 @@ module ThemeSnapshots
     allowlist_errors = ThemeValidation.allowlist_theme_errors(allowlist, report["themes"].keys)
     failed = report["themes"].select { |_id, receipt| !receipt["errors"].empty? }
     puts "snapshots for #{report["themes"].size} themes written to #{dist}"
-    puts "validation: #{failed.size} theme(s) failing, #{report["summary"]["roles_below_4_5"]} roles below 4.5, " \
-         "minimum contrast #{report["summary"]["minimum_contrast"]}"
+    puts "validation: #{failed.size} theme(s) failing, #{report["summary"]["roles_below_threshold"]} roles below gate, " \
+         "minimum gated contrast #{report["summary"]["gated_minimum_contrast"]}"
     unless allowlist_errors.empty?
       warn allowlist_errors.join("\n")
     end

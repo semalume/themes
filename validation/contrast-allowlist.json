@@ -2,9 +2,11 @@
   "policy": {
     "standard": "WCAG 2.1 AA",
     "threshold": 4.5,
-    "scope": "All vocabulary roles resolved against the theme effective page background (declared base/page background, otherwise #ffffff) in HTML and print media.",
-    "enforcement": "tools/validate_themes.rb runs in CI with --contrast-gate 4.5. A role below threshold in any medium must be listed here for its theme; unlisted violations fail the gate, and allowlisted roles that now meet the threshold fail as stale entries so the list cannot drift.",
-    "plan": "First-party themes (metanorma, OGC) meet WCAG AA with no contrast exceptions. Imported Rouge/Pygments themes preserve upstream colors verbatim for provenance fidelity; add AA-tuned variants alongside imports instead of silently altering them. Derived flavors inherit their base theme exceptions. Swatch exceptions cover override colors that the derived-theme compiler does not yet merge into the inherited palette."
+    "aaa_threshold": 7.0,
+    "large_text_ui_threshold": 3.0,
+    "scope": "All vocabulary roles resolved against the theme effective page background (declared base/page background, otherwise #ffffff) in HTML and print media, plus nominal ANSI projection contrasts for each ANSI mode the theme declares (quantized with the semalume-rs terminal palettes; ANSI is advisory because terminal palettes are user-configurable).",
+    "enforcement": "tools/validate_themes.rb runs in CI with --contrast-gate 4.5. Normal-text roles below 4.5:1 in HTML or print (the gated projections) must be listed per theme: under `roles` (full documented exception for upstream-provenance imports) or under `large_text_roles`/`ui_roles` (documented WCAG 2.1 SC 1.4.3 large-text / SC 1.4.11 non-text tiers gated at 3.0:1; a tiered role below 3.0:1 fails). Unlisted violations fail the gate, allowlisted or tiered roles that now meet 4.5:1 fail as stale entries, and accessible variants (ids containing `accessible`) may not use any exception. The 7.0:1 AAA target is flagged per role and theme in receipts but is not a merge gate.",
+    "plan": "First-party themes (metanorma, OGC, accessible.light, accessible.dark) meet WCAG AA with no contrast exceptions; the accessible variants target AAA (>=7:1) for every role and differentiate roles with font weight/style/decoration as well as colour. Imported Rouge/Pygments themes preserve upstream colors verbatim for provenance fidelity; add AA-tuned variants alongside imports instead of silently altering them. Derived flavors inherit their base theme exceptions. Swatch exceptions cover override colors that the derived-theme compiler does not yet merge into the inherited palette."
   },
   "exceptions": {
     "base16.dark": {
