@@ -138,6 +138,7 @@ module ImportTmTheme
       bold: tokens.include?("bold"),
       italic: tokens.include?("italic"),
       underline: tokens.include?("underline"),
+      strikethrough: tokens.include?("strikethrough"),
     }
   end
 
@@ -214,6 +215,7 @@ module ImportTmTheme
           bold: flags[:bold],
           italic: flags[:italic],
           underline: flags[:underline],
+          strikethrough: flags[:strikethrough],
         },
         base
       )
@@ -231,6 +233,7 @@ module ImportTmTheme
       "italic" => base_flags[:italic],
       "underline" => base_flags[:underline]
     )
+    fallback_style["strikethrough"] = true if base_flags[:strikethrough]
     envelope = ThemeImport.build_envelope(
       id: id,
       name: name,
@@ -314,7 +317,8 @@ module ImportTmTheme
       id: id,
       source: File.basename(options[:input]),
       selectors: envelope["selectors"].length,
-      losses: losses
+      losses: losses,
+      mapping: ThemeImport.mapping_metadata(options[:mapping])
     )
     ThemeImport.publish_report(report, tool: "import_tmtheme", path: options[:report])
     puts "imported #{options[:input]} -> #{path} (#{envelope['selectors'].length} selectors)"

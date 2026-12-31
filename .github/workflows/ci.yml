@@ -119,3 +119,19 @@ jobs:
           set -euo pipefail
           ruby tools/test_theme_importers.rb \
             --vocabulary "$RUNNER_TEMP/themes-ci/grammars/vocabulary/semalume-vocabulary.json"
+
+      - name: Verify versioned bridge mapping manifest
+        env:
+          SEMALUME_GRAMMARS: ${{ runner.temp }}/themes-ci/grammars
+        run: |
+          set -euo pipefail
+          ruby tools/build_bridge_mapping.rb --grammars "$SEMALUME_GRAMMARS" --check
+
+      - name: Theme bridge conformance tests
+        env:
+          RUBYLIB: ${{ runner.temp }}/themes-ci/semalume-ruby/lib
+          SEMALUME_GRAMMARS: ${{ runner.temp }}/themes-ci/grammars
+        run: |
+          set -euo pipefail
+          ruby tools/test_theme_bridge.rb \
+            --vocabulary "$RUNNER_TEMP/themes-ci/grammars/vocabulary/semalume-vocabulary.json"
