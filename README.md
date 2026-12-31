@@ -223,3 +223,26 @@ comparison, artifact validity and determinism) run in CI and compare the committ
 ruby tools/test_theme_bridge.rb \
   --vocabulary ../grammars/vocabulary/semalume-vocabulary.json
 ```
+
+## Release provenance and reproducibility
+
+The theme registry has no standalone release artifacts: compiled
+`semalume.theme` packages are produced deterministically by the Semalume
+compiler from `.slt` sources (canonical checksums, sorted selectors, committed
+`dist/` snapshots and validation receipts checked in CI) and are distributed
+inside the canonical data bundle built by `semalume/grammars`. That bundle's
+manifest pins the `semalume/themes` source commit and the compiler version,
+and the bundle manifest, registry index, checksums, and tarball are covered
+by GitHub artifact attestations (Sigstore, SLSA build provenance predicate
+`https://slsa.dev/provenance/v1`). Verify a downloaded bundle before use:
+
+```sh
+(cd semalume-data && sha256sum -c SHA256SUMS)
+gh attestation verify semalume-data/manifest.json --repo semalume/grammars
+gh attestation verify semalume-data/registry/bundles/<bundle_version>.tar.gz --repo semalume/grammars
+```
+
+The canonical data bundle is rebuilt twice from pinned commits by
+`semalume/grammars` `.github/workflows/reproducibility.yml` and must be
+byte-identical. See `semalume/.github/PROVENANCE.md` for the organization
+policy and documented SLSA and reproducibility limitations.
